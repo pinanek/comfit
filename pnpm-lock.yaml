@@ -177,8 +177,8 @@ catalogs:
       specifier: ^3.10.12
       version: 3.10.12
     '@pinanek/docskit':
-      specifier: ^0.2.0
-      version: 0.2.0
+      specifier: ^0.2.2
+      version: 0.2.2
     '@playwright/test':
       specifier: ^1.65.1
       version: 1.65.1
@@ -258,7 +258,6 @@ overrides:
   katex: ^0.19.1
 
 patchedDependencies:
-  '@pinanek/docskit@0.2.0': dbd71bb22060972a835a5a01defdca25a693cbfd640af7d30753306b32d0fac4
   typedoc@0.28.20: 723021e6bc849f44eb0c6da42ac6c88e120c54ba9bd594b2029832b68e14865e
 
 importers:
@@ -303,7 +302,7 @@ importers:
         version: 0.1.2
       '@pinanek/docskit':
         specifier: 'catalog:'
-        version: 0.2.0(patch_hash=dbd71bb22060972a835a5a01defdca25a693cbfd640af7d30753306b32d0fac4)(@rolldown/plugin-babel@0.3.1(@babel/core@8.1.0)(@babel/runtime@8.1.0)(rolldown@1.3.2)(vite@8.3.8(@types/node@26.6.6)(terser@5.51.2)(yaml@2.9.1)))(babel-plugin-react-compiler@1.0.0)(csstype@3.2.3)(rollup@4.68.2)(supports-color@8.1.1)(terser@5.51.2)(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.32)(uglify-js@3.19.3))
+        version: 0.2.2(@rolldown/plugin-babel@0.3.1(@babel/core@8.1.0)(@babel/runtime@8.1.0)(rolldown@1.3.2)(vite@8.3.8(@types/node@26.6.6)(terser@5.51.2)(yaml@2.9.1)))(babel-plugin-react-compiler@1.0.0)(csstype@3.2.3)(rollup@4.68.2)(supports-color@8.1.1)(terser@5.51.2)(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.32)(uglify-js@3.19.3))
       '@react-spring/web':
         specifier: 'catalog:'
         version: 10.1.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1622,8 +1621,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@pinanek/docskit@0.2.0':
-    resolution: {integrity: sha512-O5tHZS1T3Jw4cKX1hXwamxFkISdS4Yq+ymQp3Yj+0ki2ShjDhzRauWmCiqhqkyH6T3OPVjfRL4lCJ2keIRDlsw==}
+  '@pinanek/docskit@0.2.2':
+    resolution: {integrity: sha512-FSYKUkBzCVPPKIjlZtE6flcvrpYzsUuOHhC8Sj+pTLvnpSZOV9dUQplt04I5ZWv5KNlFgcP1OwUncHQkAbYJjg==}
     engines: {node: '>=22.13'}
     hasBin: true
 
@@ -5329,7 +5328,7 @@ snapshots:
   '@pagefind/windows-x64@1.6.0':
     optional: true
 
-  '@pinanek/docskit@0.2.0(patch_hash=dbd71bb22060972a835a5a01defdca25a693cbfd640af7d30753306b32d0fac4)(@rolldown/plugin-babel@0.3.1(@babel/core@8.1.0)(@babel/runtime@8.1.0)(rolldown@1.3.2)(vite@8.3.8(@types/node@26.6.6)(terser@5.51.2)(yaml@2.9.1)))(babel-plugin-react-compiler@1.0.0)(csstype@3.2.3)(rollup@4.68.2)(supports-color@8.1.1)(terser@5.51.2)(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.32)(uglify-js@3.19.3))':
+  '@pinanek/docskit@0.2.2(@rolldown/plugin-babel@0.3.1(@babel/core@8.1.0)(@babel/runtime@8.1.0)(rolldown@1.3.2)(vite@8.3.8(@types/node@26.6.6)(terser@5.51.2)(yaml@2.9.1)))(babel-plugin-react-compiler@1.0.0)(csstype@3.2.3)(rollup@4.68.2)(supports-color@8.1.1)(terser@5.51.2)(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.32)(uglify-js@3.19.3))':
     dependencies:
       '@base-ui/react': 1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@comfit/rehype': 0.1.2

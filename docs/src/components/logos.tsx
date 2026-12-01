@@ -1,3 +1,4 @@
+import { components } from "@pinanek/docskit/mdx";
 import { Metadata } from "@pinanek/docskit/metadata";
 import { Download } from "lucide-react";
 import styles from "./logos.module.css";
@@ -9,6 +10,8 @@ const assets = [
 const appearances = ["light", "dark"] as const;
 
 export default function LogosPage() {
+  const { img: Image, a: AssetLink } = components;
+
   return (
     <div className={styles.page}>
       <Metadata
@@ -30,7 +33,7 @@ export default function LogosPage() {
               return (
                 <figure key={appearance}>
                   <div className={styles.preview} data-appearance={appearance}>
-                    <img
+                    <Image
                       className={name === "Logo" ? styles.logo : styles.icon}
                       src={`/logos/${filename}`}
                       alt={`Comfit ${name.toLowerCase()} for ${appearance} backgrounds`}
@@ -40,14 +43,14 @@ export default function LogosPage() {
                   </div>
                   <figcaption className={styles.caption}>
                     <span>{label}</span>
-                    <a
+                    <AssetLink
                       href={`/logos/${filename}`}
                       download={filename}
                       aria-label={`Download ${name.toLowerCase()} for ${appearance} backgrounds (SVG)`}
                     >
                       <Download size={16} aria-hidden="true" />
                       Download SVG
-                    </a>
+                    </AssetLink>
                   </figcaption>
                 </figure>
               );

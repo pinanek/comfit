@@ -14,12 +14,11 @@ src/
   features/home/           Homepage and interactive examples
   features/playground/     Editor, WASM worker, language samples, and themes
   lib/                     Helpers for custom interactions
-  mdx/                     Code panels used by the homepage and playground
   styles/                  Media queries for custom pages
 .docskit/                  Generated application; ignored by Git
 ```
 
-Docskit supplies the shared navbar, footer, documentation sidebar, table of contents, and search. Keep project-specific React pages in `src/` and register them through `homepage` or `pages` in `docskit.config.ts`. Internal links use `@pinanek/docskit/link`; page metadata uses `@pinanek/docskit/metadata`.
+Docskit supplies the shared navbar, footer, documentation sidebar, table of contents, and search. Keep project-specific React pages in `src/` and register them through `homepage` or `pages` in `docskit.config.ts`. Internal links use `@pinanek/docskit/link`; page metadata uses `@pinanek/docskit/metadata`. Code panels, tabs, images, and asset links use the component map from `@pinanek/docskit/mdx`.
 
 The playground runs highlighting in a worker. It retains documents by language and skips superseded requests once grammar loading completes.
 
@@ -39,8 +38,6 @@ just docs-start
 The site uses published Comfit packages from npm. Development and builds refresh third-party notices first. `docskit build` generates static pages, Pagefind search, social images, sitemap, and Markdown exports in `docs/dist/`. Deploy that directory. Search requires a production build; inspect it with `just docs-start`.
 
 Set `DOCS_SITE_URL` and `DOCS_BASE_PATH` at build time to override the public origin or deployment path.
-
-`patches/@pinanek__docskit@0.2.0.patch` marks Docskit's page-navigation component as a client component so Waku includes its stylesheet in static builds. Recheck this patch when upgrading Docskit.
 
 ## Content and generated files
 

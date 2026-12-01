@@ -2,18 +2,19 @@
 
 import { Button } from "@base-ui/react/button";
 import { Tabs } from "@base-ui/react/tabs";
+import { components } from "@pinanek/docskit/mdx";
 import { animated, useReducedMotion, useSpring } from "@react-spring/web";
 import { Check, Rainbow, RotateCcw } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SelectField } from "../../components/select-field";
 import { feedbackSpringConfig } from "../../lib/motion";
-import codeStyles from "../../mdx/code-block.module.css";
-import { CopyButton } from "../../mdx/copy-button";
 import { Editor } from "./editor";
 import { type LanguageId, languages } from "./languages";
 import styles from "./playground.module.css";
 import type { PlaygroundTheme } from "./themes";
 import { usePlaygroundEngine } from "./use-playground-engine";
+
+const { pre: CodeBlock } = components;
 
 const outputFormats = [
   { value: "html", label: "HTML", description: "Generated HTML" },
@@ -64,7 +65,6 @@ export function Playground({ themes }: { themes: PlaygroundTheme[] }) {
 
   useEffect(() => () => clearTimeout(loadTimer.current), []);
 
-  const copyText = view === "tokens" ? output?.tokens : output?.html;
   const loadLabel = loaded ? "Example loaded" : "Load example";
 
   return (
@@ -103,13 +103,13 @@ export function Playground({ themes }: { themes: PlaygroundTheme[] }) {
               onValueChange={setLanguage}
             />
           </div>
-          <div className={codeStyles.body}>
+          <div className={styles.editorBody}>
             <Button
               type="button"
-              className={codeStyles.copyButton}
+              className={styles.resetButton}
               aria-label={loadLabel}
               title={loadLabel}
-              data-copy-state={loaded ? "copied" : "idle"}
+              data-loaded={loaded || undefined}
               onClick={(event) => {
                 clearTimeout(loadTimer.current);
                 updateSource(currentLanguage.sample);
@@ -119,21 +119,21 @@ export function Playground({ themes }: { themes: PlaygroundTheme[] }) {
               }}
             >
               <animated.span
-                className={codeStyles.copyIcon}
+                className={styles.resetIcon}
                 aria-hidden="true"
                 style={{ opacity: loadProgress.to((value) => 1 - value), scale: loadProgress.to([0, 1], [1, 0.65]) }}
               >
                 <RotateCcw size={16} />
               </animated.span>
               <animated.span
-                className={codeStyles.copyIcon}
+                className={styles.resetIcon}
                 aria-hidden="true"
                 style={{ opacity: loadProgress, scale: loadProgress.to([0, 1], [0.5, 1]) }}
               >
                 <Check size={16} />
               </animated.span>
             </Button>
-            <output className={codeStyles.status}>{loaded ? "Example loaded" : ""}</output>
+            <output className={styles.status}>{loaded ? "Example loaded" : ""}</output>
             <Editor
               key={language}
               value={source}
@@ -153,7 +153,6 @@ export function Playground({ themes }: { themes: PlaygroundTheme[] }) {
             </Tabs.List>
           </div>
           <div className={styles.outputBody}>
-            {!pending && copyText !== undefined && <CopyButton text={copyText} />}
             <div className={styles.output} aria-busy={pending !== false}>
               {error
                 ? (
@@ -168,9 +167,14 @@ export function Playground({ themes }: { themes: PlaygroundTheme[] }) {
                 ? (
                   outputFormats.map(({ value, description }) => (
                     <Tabs.Panel key={value} value={value} className={styles.raw}>
-                      <pre className={styles.rawCode} tabIndex={0} aria-label={description}>
+                      <CodeBlock
+                        data-code={output[value]}
+                        data-language={value === "tokens" ? "json" : "html"}
+                        className={styles.rawCode}
+                        aria-label={description}
+                      >
                         <code>{output[value]}</code>
-                      </pre>
+                      </CodeBlock>
                     </Tabs.Panel>
                   ))
                 )

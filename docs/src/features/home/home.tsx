@@ -1,7 +1,6 @@
 import { Link } from "@pinanek/docskit/link";
+import { components } from "@pinanek/docskit/mdx";
 import { Metadata } from "@pinanek/docskit/metadata";
-import { CodeBlock } from "../../mdx/code-block";
-import { CodeTab, CodeTabs } from "../../mdx/code-tabs";
 import { site } from "../../site";
 import { playgroundThemes } from "../playground/themes";
 import { HomeStory } from "./home-story";
@@ -25,7 +24,7 @@ export default function Home() {
       <HomeStory themes={playgroundThemes.filter(({ id }) => id === "catppina-light" || id === "catppina-dark")} />
 
       <div className={styles.resources}>
-        <HomeResources components={{ CodeTab, CodeTabs, Link, pre: CodeBlock }} />
+        <HomeResources components={{ ...components, Link }} />
       </div>
 
       <section className={styles.closing} aria-labelledby="home-try-code">

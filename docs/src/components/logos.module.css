@@ -80,6 +80,12 @@
   text-underline-offset: 0.2em;
 }
 
+.caption a > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
 .caption a:hover {
   color: var(--c-accent-hover);
 }

@@ -36,7 +36,7 @@ revision = "b780e47fc780ddc8da13afa35a3f4ed5c157823d"
 
 [grammars.c3]
 repository = "https://github.com/c3lang/tree-sitter-c3"
-revision = "3d673a303116418866490ca2cb74551bd13f53d6"
+revision = "a279a2fe3c3ed07b40ded315cf72de8a76236dae"
 path = "."
 symbol = "tree_sitter_c3"
 
@@ -125,7 +125,7 @@ symbol = "tree_sitter_eex"
 repository = "https://github.com/elixir-lang/tree-sitter-elixir"
 path = "."
 symbol = "tree_sitter_elixir"
-revision = "cb32ccbe17c67037b09e31bf9beb22cdae6ed8e9"
+revision = "549a016863d32733e3ec0e6d47a05d8f8076d2d6"
 
 [grammars.erlang]
 repository = "https://github.com/WhatsApp/tree-sitter-erlang"
@@ -150,7 +150,7 @@ prebuilt = true
 repository = "https://github.com/ionide/tree-sitter-fsharp"
 path = "fsharp"
 symbol = "tree_sitter_fsharp"
-revision = "a19412828aec9150b8696cb6597396092b36336e"
+revision = "2e040feeae1044d9b763b592d83f829de5b4ec82"
 
 [grammars.gdscript]
 repository = "https://github.com/PrestonKnopp/tree-sitter-gdscript"
@@ -368,11 +368,11 @@ symbol = "tree_sitter_nasm"
 repository = "https://github.com/nix-community/tree-sitter-nix"
 path = "."
 symbol = "tree_sitter_nix"
-revision = "0645c95c47b272f23d15c1e83446973401bd1a53"
+revision = "1633dacf24b23a966b5d136120360cf0c74bf895"
 
 [grammars.nu]
 repository = "https://github.com/nushell/tree-sitter-nu"
-revision = "0c3f6dfbc30d7713dcbb15b10954f2dee86ef63c"
+revision = "5a5f9c25f9c356f703a637bb3658248a29713684"
 prebuilt = true
 path = "."
 symbol = "tree_sitter_nu"
@@ -524,7 +524,7 @@ revision = "77a3747266f4d621d0757825e6b11edcbf991ca5"
 repository = "https://github.com/tree-sitter/tree-sitter-scala"
 path = "."
 symbol = "tree_sitter_scala"
-revision = "c73ee9d3c89f5c93e407eef3e11ee610be2ec831"
+revision = "5bcbc364dd22214a2b7266da7fb9f8150846845a"
 prebuilt = true
 
 [grammars.scss]
@@ -568,7 +568,7 @@ revision = "ae5199db47757f785e43a14b332118a5474de1a2"
 repository = "https://github.com/alex-pinkus/tree-sitter-swift"
 path = "."
 symbol = "tree_sitter_swift"
-revision = "91a4e36948b46231caf264b4ece62d8d66622a43"
+revision = "a8bf5cf40bf3ff4588ebbfe40b71c7df5754681f"
 prebuilt = true
 
 [grammars.terraform]

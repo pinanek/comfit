@@ -96,6 +96,7 @@
   "$eval"
   "$error"
   "$exec"
+  "$feat"
   "$feature"
   "$for"
   "$foreach"

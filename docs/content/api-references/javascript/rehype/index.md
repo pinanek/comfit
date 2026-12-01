@@ -1,3 +1,8 @@
+---
+title: "@comfit/rehype"
+description: "@comfit/rehype: Comfit JavaScript API reference."
+---
+
 # @comfit/rehype
 
 ## Interfaces

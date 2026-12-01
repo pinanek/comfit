@@ -1,3 +1,8 @@
+---
+title: "Type Alias: ThemeModifier"
+description: "Type Alias: ThemeModifier: Comfit JavaScript API reference."
+---
+
 [@comfit/wasm](../index.md) / ThemeModifier
 
 # Type Alias: ThemeModifier

@@ -1,3 +1,8 @@
+---
+title: "Interface: HighlightResult"
+description: "Interface: HighlightResult: Comfit JavaScript API reference."
+---
+
 [@comfit/wasm](../index.md) / HighlightResult
 
 # Interface: HighlightResult

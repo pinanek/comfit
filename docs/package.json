@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "predev": "cargo notices build docs",
-    "dev": "waku dev",
+    "dev": "docskit dev",
     "prebuild": "cargo notices build docs",
-    "build": "waku build && pagefind --site dist/public --glob '{docs,api-references}/**/*.html'",
-    "start": "waku start",
-    "typegen": "waku router typegen"
+    "build": "docskit build",
+    "start": "docskit preview",
+    "check": "docskit check"
   },
   "dependencies": {
     "@base-ui/react": "catalog:",
@@ -17,45 +17,17 @@
     "@codemirror/view": "catalog:",
     "@comfit/wasm": "^0.1.2",
     "@comfit/wasm-grammars": "^0.1.2",
-    "@mdx-js/rollup": "catalog:",
+    "@pinanek/docskit": "catalog:",
     "@react-spring/web": "catalog:",
     "codemirror": "catalog:",
-    "katex": "catalog:",
     "lucide-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "react-server-dom-webpack": "catalog:",
-    "rehype-slug": "catalog:",
-    "remark-frontmatter": "catalog:",
-    "remark-gfm": "catalog:",
-    "smol-toml": "catalog:",
-    "takumi-js": "catalog:",
-    "tinykeys": "catalog:",
-    "waku": "catalog:"
+    "smol-toml": "catalog:"
   },
   "devDependencies": {
-    "@comfit/rehype": "^0.1.2",
-    "@rolldown/plugin-babel": "catalog:",
-    "@types/hast": "catalog:",
-    "@types/mdx": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@vitejs/plugin-react": "catalog:",
-    "babel-plugin-react-compiler": "catalog:",
-    "estree-util-value-to-estree": "catalog:",
-    "fontless": "catalog:",
-    "hast-util-to-string": "catalog:",
-    "lightningcss": "catalog:",
-    "mdast-util-mdx-jsx": "catalog:",
-    "mdast-util-mdxjs-esm": "catalog:",
-    "pagefind": "catalog:",
-    "rehype-katex": "catalog:",
-    "remark-definition-list": "catalog:",
-    "remark-math": "catalog:",
-    "remark-mdx-frontmatter": "catalog:",
-    "typescript": "catalog:",
-    "unist-util-visit": "catalog:",
-    "vfile": "catalog:",
-    "vite": "catalog:"
+    "typescript": "catalog:"
   }
 }

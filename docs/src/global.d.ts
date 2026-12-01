@@ -1,11 +1,4 @@
 /// <reference types="vite/client" />
-/// <reference types="@types/mdx" />
+/// <reference types="@pinanek/docskit/client" />
 
 declare module "*.css";
-
-declare module "*.md" {
-  export const metadata: import("#/components/metadata").MetadataValues;
-  export const toc: import("#/features/documentation/types").TocItem[];
-  const Content: import("mdx/types").MDXContent;
-  export default Content;
-}

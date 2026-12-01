@@ -11,6 +11,7 @@ export default defineConfig({
   ignorePatterns: [
     "**/node_modules/**",
     "**/dist/**",
+    "**/.docskit/**",
     "**/target/**",
     ".grammars/**",
     "npm/wasm/js/generated/**",

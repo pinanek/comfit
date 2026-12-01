@@ -1,3 +1,8 @@
+---
+title: "Interface: CreateDocumentOptions"
+description: "Interface: CreateDocumentOptions: Comfit JavaScript API reference."
+---
+
 [@comfit/wasm](../index.md) / CreateDocumentOptions
 
 # Interface: CreateDocumentOptions

@@ -1,3 +1,8 @@
+---
+title: "@comfit/markdown-it"
+description: "@comfit/markdown-it: Comfit JavaScript API reference."
+---
+
 # @comfit/markdown-it
 
 ## Interfaces

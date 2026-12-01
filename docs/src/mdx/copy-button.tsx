@@ -1,10 +1,10 @@
 "use client";
 
-import { feedbackSpringConfig } from "#/lib/motion";
 import { Button } from "@base-ui/react/button";
 import { animated, useReducedMotion, useSpring } from "@react-spring/web";
 import { Check, Copy, TriangleAlert } from "lucide-react";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
+import { feedbackSpringConfig } from "../lib/motion";
 import styles from "./code-block.module.css";
 
 export function CopyButton({ text }: { text: string }) {

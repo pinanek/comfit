@@ -1,3 +1,8 @@
+---
+title: "Interface: Document"
+description: "Interface: Document: Comfit JavaScript API reference."
+---
+
 [@comfit/wasm](../index.md) / Document
 
 # Interface: Document

@@ -1,3 +1,8 @@
+---
+title: "comfit.Token"
+description: "comfit.Token: Comfit Python API reference."
+---
+
 <a id="comfit.Token"></a>
 
 ## `comfit.Token`

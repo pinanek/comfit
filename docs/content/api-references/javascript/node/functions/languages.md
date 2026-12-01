@@ -1,3 +1,8 @@
+---
+title: "Function: languages()"
+description: "Function: languages(): Comfit JavaScript API reference."
+---
+
 [@comfit/node](../index.md) / languages
 
 # Function: languages()

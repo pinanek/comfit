@@ -1,3 +1,8 @@
+---
+title: "Interface: Options"
+description: "Interface: Options: Comfit JavaScript API reference."
+---
+
 [@comfit/markdown-it](../index.md) / Options
 
 # Interface: Options

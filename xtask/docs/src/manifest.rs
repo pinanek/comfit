@@ -158,12 +158,26 @@ fn add_metadata(path: &Path, href: &str, pages: &mut BTreeMap<String, Metadata>)
     } else {
         "Python"
     };
-    pages.insert(
-        href.to_owned(),
-        Metadata {
-            description: format!("{title}: Comfit {language} API reference."),
-            title,
-        },
-    );
+    let description = format!("{title}: Comfit {language} API reference.");
+    let body = if let Some(frontmatter) = content.strip_prefix("---\n") {
+        frontmatter
+            .split_once("\n---\n")
+            .context("unterminated API page frontmatter")?
+            .1
+            .trim_start_matches('\n')
+    } else {
+        &content
+    };
+
+    fs::write(
+        path,
+        format!(
+            "---\ntitle: {}\ndescription: {}\n---\n\n{body}",
+            serde_json::to_string(&title)?,
+            serde_json::to_string(&description)?,
+        ),
+    )?;
+
+    pages.insert(href.to_owned(), Metadata { description, title });
     Ok(())
 }

@@ -1,3 +1,8 @@
+---
+title: "comfit.Document"
+description: "comfit.Document: Comfit Python API reference."
+---
+
 <a id="comfit.Document"></a>
 
 ## `comfit.Document`

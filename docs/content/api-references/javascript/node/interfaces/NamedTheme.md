@@ -1,3 +1,8 @@
+---
+title: "Interface: NamedTheme"
+description: "Interface: NamedTheme: Comfit JavaScript API reference."
+---
+
 [@comfit/node](../index.md) / NamedTheme
 
 # Interface: NamedTheme

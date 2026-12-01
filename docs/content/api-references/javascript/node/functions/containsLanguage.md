@@ -1,3 +1,8 @@
+---
+title: "Function: containsLanguage()"
+description: "Function: containsLanguage(): Comfit JavaScript API reference."
+---
+
 [@comfit/node](../index.md) / containsLanguage
 
 # Function: containsLanguage()

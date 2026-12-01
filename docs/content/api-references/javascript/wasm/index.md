@@ -1,3 +1,8 @@
+---
+title: "@comfit/wasm"
+description: "@comfit/wasm: Comfit JavaScript API reference."
+---
+
 # @comfit/wasm
 
 Initialize the WASM runtimes and manage browser highlighter instances.

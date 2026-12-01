@@ -1,3 +1,8 @@
+---
+title: "comfit.render_html"
+description: "comfit.render_html: Comfit Python API reference."
+---
+
 <a id="comfit.render_html"></a>
 
 ## `comfit.render_html`

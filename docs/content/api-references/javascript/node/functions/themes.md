@@ -1,3 +1,8 @@
+---
+title: "Function: themes()"
+description: "Function: themes(): Comfit JavaScript API reference."
+---
+
 [@comfit/node](../index.md) / themes
 
 # Function: themes()

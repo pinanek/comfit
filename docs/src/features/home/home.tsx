@@ -1,14 +1,14 @@
-import { Metadata } from "#/components/metadata";
-import { Link } from "#/components/navigation-link";
-import { HomeStory } from "#/features/home/home-story";
-import HomeResources from "#/features/home/resources.md";
-import { playgroundThemes } from "#/features/playground/themes";
-import { CodeBlock } from "#/mdx/code-block";
-import { CodeTab, CodeTabs } from "#/mdx/code-tabs";
-import { site } from "#/site";
+import { Link } from "@pinanek/docskit/link";
+import { Metadata } from "@pinanek/docskit/metadata";
+import { CodeBlock } from "../../mdx/code-block";
+import { CodeTab, CodeTabs } from "../../mdx/code-tabs";
+import { site } from "../../site";
+import { playgroundThemes } from "../playground/themes";
+import { HomeStory } from "./home-story";
 import styles from "./home.module.css";
+import HomeResources from "./resources.md";
 
-export function Home() {
+export default function Home() {
   return (
     <div className={styles.home}>
       <Metadata />

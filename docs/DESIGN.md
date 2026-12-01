@@ -210,7 +210,7 @@ The light canvas is a cool off-white with charcoal ink. The dark canvas is near-
 
 **The Mode Pair Rule.** Use the semantic palette aliases so links, surfaces, and syntax respond to the site theme together.
 
-The palette and its semantic aliases are defined in `src/styles/theme/palette.css` and `src/styles/theme/vars.css`. Dark token names in the frontmatter denote the alternate values of those same aliases.
+Docskit supplies the palette and semantic aliases through `@pinanek/docskit/styles.css`. Comfit's custom pages use those shared tokens. Dark token names in the frontmatter denote the alternate values of those same aliases.
 
 ## Typography
 

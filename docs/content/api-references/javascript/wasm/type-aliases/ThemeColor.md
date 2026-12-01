@@ -1,3 +1,8 @@
+---
+title: "Type Alias: ThemeColor"
+description: "Type Alias: ThemeColor: Comfit JavaScript API reference."
+---
+
 [@comfit/wasm](../index.md) / ThemeColor
 
 # Type Alias: ThemeColor

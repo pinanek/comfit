@@ -7,7 +7,7 @@
     ".grammars",
     "crates/comfit_grammars/data",
     "crates/comfit_themes/data",
-    "docs/src/pages.gen.ts",
+    "docs/.docskit",
     "npm/wasm/js/generated",
     "npm/wasm-grammars/generated",
     "**/*-lock.json"

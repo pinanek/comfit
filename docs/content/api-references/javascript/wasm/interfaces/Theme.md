@@ -1,3 +1,8 @@
+---
+title: "Interface: Theme"
+description: "Interface: Theme: Comfit JavaScript API reference."
+---
+
 [@comfit/wasm](../index.md) / Theme
 
 # Interface: Theme

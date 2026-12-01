@@ -1,3 +1,8 @@
+---
+title: "Interface: HtmlOptions"
+description: "Interface: HtmlOptions: Comfit JavaScript API reference."
+---
+
 [@comfit/wasm](../index.md) / HtmlOptions
 
 # Interface: HtmlOptions

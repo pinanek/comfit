@@ -1,3 +1,8 @@
+---
+title: "Class: Document"
+description: "Class: Document: Comfit JavaScript API reference."
+---
+
 [@comfit/node](../index.md) / Document
 
 # Class: Document

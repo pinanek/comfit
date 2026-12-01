@@ -1,3 +1,8 @@
+---
+title: "Variable: \\_\\_napiBindingTarget"
+description: "Variable: \\_\\_napiBindingTarget: Comfit JavaScript API reference."
+---
+
 [@comfit/node](../index.md) / \_\_napiBindingTarget
 
 # Variable: \_\_napiBindingTarget

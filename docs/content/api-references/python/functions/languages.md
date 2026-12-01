@@ -1,3 +1,8 @@
+---
+title: "comfit.languages"
+description: "comfit.languages: Comfit Python API reference."
+---
+
 <a id="comfit.languages"></a>
 
 ## `comfit.languages`

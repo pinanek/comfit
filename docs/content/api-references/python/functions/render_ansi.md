@@ -1,3 +1,8 @@
+---
+title: "comfit.render_ansi"
+description: "comfit.render_ansi: Comfit Python API reference."
+---
+
 <a id="comfit.render_ansi"></a>
 
 ## `comfit.render_ansi`

@@ -1,3 +1,8 @@
+---
+title: "Interface: Token"
+description: "Interface: Token: Comfit JavaScript API reference."
+---
+
 [@comfit/node](../index.md) / Token
 
 # Interface: Token

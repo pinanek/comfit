@@ -1,3 +1,8 @@
+---
+title: "Interface: CreateHighlighterOptions"
+description: "Interface: CreateHighlighterOptions: Comfit JavaScript API reference."
+---
+
 [@comfit/wasm](../index.md) / CreateHighlighterOptions
 
 # Interface: CreateHighlighterOptions

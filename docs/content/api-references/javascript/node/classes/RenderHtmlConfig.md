@@ -1,3 +1,8 @@
+---
+title: "Class: RenderHtmlConfig"
+description: "Class: RenderHtmlConfig: Comfit JavaScript API reference."
+---
+
 [@comfit/node](../index.md) / RenderHtmlConfig
 
 # Class: RenderHtmlConfig

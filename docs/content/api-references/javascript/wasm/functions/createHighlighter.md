@@ -1,3 +1,8 @@
+---
+title: "Function: createHighlighter()"
+description: "Function: createHighlighter(): Comfit JavaScript API reference."
+---
+
 [@comfit/wasm](../index.md) / createHighlighter
 
 # Function: createHighlighter()

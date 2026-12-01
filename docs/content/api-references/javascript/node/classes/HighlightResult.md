@@ -1,3 +1,8 @@
+---
+title: "Class: HighlightResult"
+description: "Class: HighlightResult: Comfit JavaScript API reference."
+---
+
 [@comfit/node](../index.md) / HighlightResult
 
 # Class: HighlightResult

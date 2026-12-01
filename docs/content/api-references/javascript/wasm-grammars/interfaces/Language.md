@@ -1,3 +1,8 @@
+---
+title: "Interface: Language"
+description: "Interface: Language: Comfit JavaScript API reference."
+---
+
 [@comfit/wasm-grammars](../index.md) / Language
 
 # Interface: Language

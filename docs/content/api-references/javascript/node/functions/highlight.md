@@ -1,3 +1,8 @@
+---
+title: "Function: highlight()"
+description: "Function: highlight(): Comfit JavaScript API reference."
+---
+
 [@comfit/node](../index.md) / highlight
 
 # Function: highlight()

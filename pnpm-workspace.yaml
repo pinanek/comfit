@@ -3,12 +3,13 @@ packages:
   - npm/*
 
 catalog:
+  "@pinanek/docskit": ^0.2.0
   "@base-ui/react": ^1.9.0
   "@codemirror/state": ^6.7.6
   "@codemirror/view": ^6.43.15
   "@mdx-js/rollup": ^3.1.1
   "@napi-rs/cli": ^3.10.12
-  "@playwright/test": ^1.65.0
+  "@playwright/test": ^1.65.1
   "@react-spring/web": ^10.1.2
   "@rolldown/plugin-babel": ^0.3.1
   "@types/hast": ^3.0.5
@@ -26,12 +27,12 @@ catalog:
   hast-util-to-string: ^3.0.1
   katex: ^0.19.1
   lightningcss: ^1.33.0
-  lucide-react: ^1.72.0
+  lucide-react: ^1.78.0
   markdown-it: ^15.0.3
   mdast-util-mdx-jsx: ^3.2.1
   mdast-util-mdxjs-esm: ^2.0.1
-  oxfmt: ^0.78.0
-  oxlint: ^1.93.0
+  oxfmt: ^0.80.0
+  oxlint: ^1.95.0
   pagefind: ^1.6.0
   react: ~19.3.1
   react-dom: ~19.3.1
@@ -71,6 +72,7 @@ minimumReleaseAgeExclude:
   - "@comfit/rehype@0.1.2"
   - "@comfit/wasm-grammars@0.1.2"
   - "@comfit/wasm@0.1.2"
+  - "@pinanek/docskit@0.2.0"
 
 overrides:
   "@google-automations/git-file-utils>minimatch": ^11.0.1
@@ -79,4 +81,5 @@ overrides:
 
 # TypeDoc still calls matchOne, which minimatch 11 removed.
 patchedDependencies:
+  '@pinanek/docskit@0.2.0': patches/@pinanek__docskit@0.2.0.patch
   typedoc@0.28.20: patches/typedoc@0.28.20.patch

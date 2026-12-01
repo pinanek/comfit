@@ -1,3 +1,8 @@
+---
+title: "Function: renderAnsi()"
+description: "Function: renderAnsi(): Comfit JavaScript API reference."
+---
+
 [@comfit/node](../index.md) / renderAnsi
 
 # Function: renderAnsi()

@@ -1,8 +1,8 @@
-import { springConfig } from "#/lib/motion";
-import { CodeBlock } from "#/mdx/code-block";
 import type { Theme } from "@comfit/wasm";
 import { animated, useReducedMotion, useSpring } from "@react-spring/web";
 import { type CSSProperties, Fragment, useRef } from "react";
+import { springConfig } from "../../lib/motion";
+import { CodeBlock } from "../../mdx/code-block";
 import { sampleLines, sampleSource } from "./sample";
 import styles from "./sample-code.module.css";
 import { TokenCallout } from "./token-callout";

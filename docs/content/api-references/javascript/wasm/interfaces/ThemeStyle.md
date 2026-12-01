@@ -1,3 +1,8 @@
+---
+title: "Interface: ThemeStyle"
+description: "Interface: ThemeStyle: Comfit JavaScript API reference."
+---
+
 [@comfit/wasm](../index.md) / ThemeStyle
 
 # Interface: ThemeStyle

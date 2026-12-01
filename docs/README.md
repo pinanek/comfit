@@ -1,71 +1,55 @@
 # Documentation site
 
-The site uses Waku, React, and Markdown compiled through MDX. Run commands from the repository root unless noted otherwise.
+The site uses [Docskit](https://github.com/pinanek/docskit). Its CLI owns routing, the documentation layout, Markdown processing, search, fonts, themes, and social images. The configuration follows Docskit’s own documentation site and custom-page examples.
 
 ## Source layout
 
 ```text
-content/                  Guides and generated API references
-plugins/                  Build-time Markdown transforms
-public/                   Static assets
+docskit.config.ts          Site identity, branding, navigation, and custom routes
+navigation.ts              Guide groups and generated API navigation
+content/                   Guides and generated API references
+public/                    Static assets, including Comfit logos
 src/
-  pages/                  Waku routes, layouts, and route configuration
-  features/
-    documentation/        Document discovery, links, navigation, and reading UI
-    search/               Search dialog and Pagefind loading
-    playground/           Editor, WASM worker, language samples, and themes
-    home/                 Homepage and its interactive examples
-  components/             Shared controls and site navigation
-  hooks/                  Shared browser hooks
-  lib/                    Shared utilities
-  mdx/                    Components used to render Markdown
-  styles/                 Global styles and design tokens
+  components/              Standalone playground and logos pages, shared controls
+  features/home/           Homepage and interactive examples
+  features/playground/     Editor, WASM worker, language samples, and themes
+  lib/                     Helpers for custom interactions
+  mdx/                     Code panels used by the homepage and playground
+  styles/                  Media queries for custom pages
+.docskit/                  Generated application; ignored by Git
 ```
 
-Keep feature-specific helpers and CSS beside their components. Route files delegate to features. Markdown transforms belong in `plugins/`, not in runtime components.
-
-`features/documentation/documents.ts` owns document discovery, slug lookup, static paths, and Markdown link resolution. `document.tsx` renders the selected document. Handwritten navigation lives in `navigation.ts`, alongside the import of the generated API manifest.
+Docskit supplies the shared navbar, footer, documentation sidebar, table of contents, and search. Keep project-specific React pages in `src/` and register them through `homepage` or `pages` in `docskit.config.ts`. Internal links use `@pinanek/docskit/link`; page metadata uses `@pinanek/docskit/metadata`.
 
 The playground runs highlighting in a worker. It retains documents by language and skips superseded requests once grammar loading completes.
 
 ## Development
 
-The docs site is part of the root pnpm workspace and uses its shared catalog and lockfile.
+Run commands from the repository root. The site shares the root pnpm workspace, catalog, and lockfile.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm --dir docs dev
-pnpm --dir docs exec tsc --noEmit
+just docs-dev
+pnpm --dir docs run check
 pnpm exec oxlint -c docs/oxlint.config.ts docs
-pnpm --dir docs build
+just docs-build
+just docs-start
 ```
 
-The site uses published Comfit packages from the npm registry, not local workspace packages. The `dev` and `build` scripts refresh third-party notices first. The production build also generates the Pagefind search index. Search requires that generated index.
+The site uses published Comfit packages from npm. Development and builds refresh third-party notices first. `docskit build` generates static pages, Pagefind search, social images, sitemap, and Markdown exports in `docs/dist/`. Deploy that directory. Search requires a production build; inspect it with `just docs-start`.
 
-Use `just fmt` and `just lint` for workspace formatting and Rust/package checks.
+Set `DOCS_SITE_URL` and `DOCS_BASE_PATH` at build time to override the public origin or deployment path.
 
-## Generated files
+`patches/@pinanek__docskit@0.2.0.patch` marks Docskit's page-navigation component as a client component so Waku includes its stylesheet in static builds. Recheck this patch when upgrading Docskit.
 
-- Run `cargo docs build` to regenerate `content/api-references/javascript/`, `content/api-references/python/`, and `content/api-references/manifest.json`. Do not edit generated reference pages directly.
+## Content and generated files
+
+Write guides in `content/` with YAML frontmatter containing `title` and `description`. Docskit resolves relative Markdown links and renders `content/api-references/` under `/api-references/`, alongside guides under `/docs/`.
+
+- Run `just docs-api` to generate and format JavaScript and Python API references.
+- Run `cargo docs manifest` to refresh API navigation and frontmatter from existing references without rebuilding packages.
+- Edit API descriptions in package sources and Python stubs, not generated references.
 - `content/api-references/rust.md` is authored content linking to docs.rs and is preserved during generation.
-- Waku generates `src/pages.gen.ts`. Keep route files in `src/pages/` rather than editing the generated manifest.
-- Build output belongs in `dist/`. WASM glue and grammar assets are generated in their respective packages.
+- Do not edit `.docskit/` or `dist/`; the CLI regenerates them.
 
-Keep existing content paths and public URLs stable when reorganizing source code.
-
-## Page metadata
-
-`src/components/metadata.tsx` renders page titles, descriptions, canonical URLs, and Open Graph and Twitter tags. Defaults come from `src/site.ts`. Render it once per page, with the page's public `path` and any overrides.
-
-Authored pages in `content/` export metadata from YAML frontmatter:
-
-```yaml
----
-title: HTML and CSS
-description: Render highlighted code with inline styles, CSS classes, or CSS variables.
----
-```
-
-Frontmatter can also set `image`, `imageAlt`, and `type` (`website` or `article`). Titles receive the Comfit site-name suffix. The document route supplies `path` automatically.
-
-Generated JavaScript and Python API pages use `content/api-references/manifest.json` instead of frontmatter. Run `cargo docs manifest` to refresh its `sidebar` and per-route `pages` metadata from existing reference files, or `cargo docs build` to regenerate all references.
+Keep existing content paths and public URLs stable. Use `just fmt` and `just lint` for workspace formatting and checks.

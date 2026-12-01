@@ -1,3 +1,8 @@
+---
+title: "Function: default()"
+description: "Function: default(): Comfit JavaScript API reference."
+---
+
 [@comfit/markdown-it](../index.md) / default
 
 # Function: default()

@@ -1,3 +1,8 @@
+---
+title: "Interface: Line"
+description: "Interface: Line: Comfit JavaScript API reference."
+---
+
 [@comfit/node](../index.md) / Line
 
 # Interface: Line

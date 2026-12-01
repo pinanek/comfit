@@ -1,3 +1,8 @@
+---
+title: "Type Alias: RenderHtmlOptions"
+description: "Type Alias: RenderHtmlOptions: Comfit JavaScript API reference."
+---
+
 [@comfit/wasm](../index.md) / RenderHtmlOptions
 
 # Type Alias: RenderHtmlOptions

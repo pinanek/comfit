@@ -1,3 +1,8 @@
+---
+title: "@comfit/node"
+description: "@comfit/node: Comfit JavaScript API reference."
+---
+
 # @comfit/node
 
 ## Enumerations

@@ -1,3 +1,8 @@
+---
+title: "Interface: Highlighter"
+description: "Interface: Highlighter: Comfit JavaScript API reference."
+---
+
 [@comfit/wasm](../index.md) / Highlighter
 
 # Interface: Highlighter

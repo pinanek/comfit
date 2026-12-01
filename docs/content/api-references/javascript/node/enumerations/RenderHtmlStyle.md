@@ -1,3 +1,8 @@
+---
+title: "Enumeration: RenderHtmlStyle"
+description: "Enumeration: RenderHtmlStyle: Comfit JavaScript API reference."
+---
+
 [@comfit/node](../index.md) / RenderHtmlStyle
 
 # Enumeration: RenderHtmlStyle

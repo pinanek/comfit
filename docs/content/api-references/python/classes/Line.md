@@ -1,3 +1,8 @@
+---
+title: "comfit.Line"
+description: "comfit.Line: Comfit Python API reference."
+---
+
 <a id="comfit.Line"></a>
 
 ## `comfit.Line`

@@ -1,10 +1,10 @@
 "use client";
 
-import { isPointerActivation } from "#/lib/pointer-activation";
 import { Field } from "@base-ui/react/field";
 import { Select } from "@base-ui/react/select";
 import { Check, ChevronDown } from "lucide-react";
 import { useState } from "react";
+import { isPointerActivation } from "../lib/pointer-activation";
 import styles from "./select-field.module.css";
 
 export function SelectField<Value extends string>({ label, items, value, onValueChange, compact = false }: {

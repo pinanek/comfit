@@ -1,3 +1,8 @@
+---
+title: "Interface: HighlightOptions"
+description: "Interface: HighlightOptions: Comfit JavaScript API reference."
+---
+
 [@comfit/wasm](../index.md) / HighlightOptions
 
 # Interface: HighlightOptions

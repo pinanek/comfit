@@ -1,6 +1,6 @@
-import { Metadata } from "#/components/metadata";
-import { Playground } from "#/features/playground/playground";
-import { playgroundThemes } from "#/features/playground/themes";
+import { Metadata } from "@pinanek/docskit/metadata";
+import { Playground } from "../features/playground/playground";
+import { playgroundThemes } from "../features/playground/themes";
 
 export default function PlaygroundPage() {
   return (
@@ -14,9 +14,3 @@ export default function PlaygroundPage() {
     </>
   );
 }
-
-export const getConfig = async () => {
-  return {
-    render: "static",
-  } as const;
-};

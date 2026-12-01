@@ -1,3 +1,8 @@
+---
+title: "Type Alias: WasmSource"
+description: "Type Alias: WasmSource: Comfit JavaScript API reference."
+---
+
 [@comfit/wasm-grammars](../index.md) / WasmSource
 
 # Type Alias: WasmSource

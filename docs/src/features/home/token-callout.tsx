@@ -1,6 +1,6 @@
-import { springConfig } from "#/lib/motion";
 import { animated, to, useReducedMotion, useSpring } from "@react-spring/web";
 import { type RefObject, useEffect, useId, useRef } from "react";
+import { springConfig } from "../../lib/motion";
 import styles from "./sample-code.module.css";
 
 export function TokenCallout({ container, label, role, animate }: {

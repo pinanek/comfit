@@ -1,3 +1,8 @@
+---
+title: "comfit"
+description: "comfit: Comfit Python API reference."
+---
+
 # comfit
 
 Syntax highlighting with bundled Tree-sitter grammars and themes.

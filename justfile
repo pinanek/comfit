@@ -102,7 +102,7 @@ typecheck-wasm:
     pnpm --dir npm/wasm-grammars typecheck
 
 typecheck-docs:
-    pnpm --dir docs exec tsc --noEmit
+    pnpm --dir docs run check
 
 # Check npm package and docs types.
 [parallel]

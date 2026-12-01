@@ -1,3 +1,8 @@
+---
+title: "Function: default()"
+description: "Function: default(): Comfit JavaScript API reference."
+---
+
 [@comfit/rehype](../index.md) / default
 
 # Function: default()

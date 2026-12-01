@@ -1,3 +1,8 @@
+---
+title: "comfit.HighlightResult"
+description: "comfit.HighlightResult: Comfit Python API reference."
+---
+
 <a id="comfit.HighlightResult"></a>
 
 ## `comfit.HighlightResult`

@@ -1,3 +1,8 @@
+---
+title: "@comfit/wasm-grammars"
+description: "@comfit/wasm-grammars: Comfit JavaScript API reference."
+---
+
 # @comfit/wasm-grammars
 
 Language descriptors and WASM byte sources shared by grammar packages.

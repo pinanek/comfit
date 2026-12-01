@@ -1,3 +1,8 @@
+---
+title: "Class: HighlightConfig"
+description: "Class: HighlightConfig: Comfit JavaScript API reference."
+---
+
 [@comfit/node](../index.md) / HighlightConfig
 
 # Class: HighlightConfig

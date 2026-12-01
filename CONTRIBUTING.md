@@ -132,7 +132,7 @@ Create the Cloudflare Pages project `comfit` and add `CLOUDFLARE_ACCOUNT_ID` and
 
 `deploy-pages.yml` runs when a GitHub release is published, checking out its tag. To deploy `main` manually, open **Actions → Deploy Pages → Run workflow**.
 
-The workflow builds the site using published npm packages and deploys `docs/dist/public` to the project's `main` branch. It uses the committed API references without regenerating them. Run `just docs-api` and include any generated changes before releasing when the API changes.
+The workflow builds the site using published npm packages and deploys `docs/dist` to the project's `main` branch. It uses the committed API references without regenerating them. Run `just docs-api` and include any generated changes before releasing when the API changes.
 
 ## Git hooks
 

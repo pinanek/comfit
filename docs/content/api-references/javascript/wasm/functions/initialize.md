@@ -1,3 +1,8 @@
+---
+title: "Function: initialize()"
+description: "Function: initialize(): Comfit JavaScript API reference."
+---
+
 [@comfit/wasm](../index.md) / initialize
 
 # Function: initialize()

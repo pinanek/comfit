@@ -1,11 +1,11 @@
 "use client";
 
-import { SelectField } from "#/components/select-field";
-import styles from "#/features/home/home.module.css";
-import type { PlaygroundTheme } from "#/features/playground/themes";
-import { springConfig } from "#/lib/motion";
 import { animated, useSpring } from "@react-spring/web";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { SelectField } from "../../components/select-field";
+import { springConfig } from "../../lib/motion";
+import type { PlaygroundTheme } from "../playground/themes";
+import styles from "./home.module.css";
 import { type Output, SampleCode, type Scene } from "./sample-code";
 
 const chapters = [

@@ -1,3 +1,8 @@
+---
+title: "Interface: InitializeOptions"
+description: "Interface: InitializeOptions: Comfit JavaScript API reference."
+---
+
 [@comfit/wasm](../index.md) / InitializeOptions
 
 # Interface: InitializeOptions

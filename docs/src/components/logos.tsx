@@ -1,4 +1,4 @@
-import { Metadata } from "#/components/metadata";
+import { Metadata } from "@pinanek/docskit/metadata";
 import { Download } from "lucide-react";
 import styles from "./logos.module.css";
 
@@ -58,7 +58,3 @@ export default function LogosPage() {
     </div>
   );
 }
-
-export const getConfig = async () => {
-  return { render: "static" } as const;
-};

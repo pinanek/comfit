@@ -1,18 +1,18 @@
 "use client";
 
-import { SelectField } from "#/components/select-field";
-import type { PlaygroundTheme } from "#/features/playground/themes";
-import { feedbackSpringConfig } from "#/lib/motion";
-import codeStyles from "#/mdx/code-block.module.css";
-import { CopyButton } from "#/mdx/copy-button";
 import { Button } from "@base-ui/react/button";
 import { Tabs } from "@base-ui/react/tabs";
 import { animated, useReducedMotion, useSpring } from "@react-spring/web";
 import { Check, Rainbow, RotateCcw } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { SelectField } from "../../components/select-field";
+import { feedbackSpringConfig } from "../../lib/motion";
+import codeStyles from "../../mdx/code-block.module.css";
+import { CopyButton } from "../../mdx/copy-button";
 import { Editor } from "./editor";
 import { type LanguageId, languages } from "./languages";
 import styles from "./playground.module.css";
+import type { PlaygroundTheme } from "./themes";
 import { usePlaygroundEngine } from "./use-playground-engine";
 
 const outputFormats = [

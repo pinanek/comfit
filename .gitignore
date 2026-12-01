@@ -21,3 +21,5 @@ __pycache__/
 /.grammars/
 /npm/wasm/js/generated/
 /npm/wasm-grammars/generated/
+
+/docs/.docskit/

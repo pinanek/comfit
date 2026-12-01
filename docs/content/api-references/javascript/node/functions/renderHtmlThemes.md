@@ -1,3 +1,8 @@
+---
+title: "Function: renderHtmlThemes()"
+description: "Function: renderHtmlThemes(): Comfit JavaScript API reference."
+---
+
 [@comfit/node](../index.md) / renderHtmlThemes
 
 # Function: renderHtmlThemes()

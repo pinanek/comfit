@@ -14,5 +14,5 @@ export default defineConfig({
     // Scrollable code and table regions must remain keyboard-focusable.
     "jsx-a11y/no-noninteractive-tabindex": ["error", { tags: ["pre", "section"] }],
   },
-  ignorePatterns: ["node_modules/**", "dist/**", "content/api-references/**"],
+  ignorePatterns: ["node_modules/**", "dist/**", ".docskit/**", "content/api-references/**"],
 });

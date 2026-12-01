@@ -1,3 +1,8 @@
+---
+title: "Function: renderHtmlClasses()"
+description: "Function: renderHtmlClasses(): Comfit JavaScript API reference."
+---
+
 [@comfit/node](../index.md) / renderHtmlClasses
 
 # Function: renderHtmlClasses()

@@ -1,3 +1,8 @@
+---
+title: "comfit.RenderHtmlStyle"
+description: "comfit.RenderHtmlStyle: Comfit Python API reference."
+---
+
 <a id="comfit.RenderHtmlStyle"></a>
 
 ## `comfit.RenderHtmlStyle`

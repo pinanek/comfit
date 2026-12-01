@@ -1,3 +1,8 @@
+---
+title: "Function: createDocument()"
+description: "Function: createDocument(): Comfit JavaScript API reference."
+---
+
 [@comfit/node](../index.md) / createDocument
 
 # Function: createDocument()

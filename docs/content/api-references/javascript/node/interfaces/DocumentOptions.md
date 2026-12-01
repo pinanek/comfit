@@ -1,3 +1,8 @@
+---
+title: "Interface: DocumentOptions"
+description: "Interface: DocumentOptions: Comfit JavaScript API reference."
+---
+
 [@comfit/node](../index.md) / DocumentOptions
 
 # Interface: DocumentOptions

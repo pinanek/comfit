@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/pinanek/comfit/compare/markdown-it-v0.1.2...markdown-it-v0.1.3) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** update Terser to 5.51.4 ([1dd42d9](https://github.com/pinanek/comfit/commit/1dd42d9ed2c0c8b0dcdb990d3feb513b924c2c05))
+
 ## [0.1.2](https://github.com/pinanek/comfit/compare/markdown-it-v0.1.1...markdown-it-v0.1.2) (2026-11-12)
 
 

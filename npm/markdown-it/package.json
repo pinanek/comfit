@@ -1,6 +1,6 @@
 {
   "name": "@comfit/markdown-it",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Comfit plugin for highlighting fenced code blocks with markdown-it",
   "homepage": "https://comfit.pinanek.me",
   "repository": {

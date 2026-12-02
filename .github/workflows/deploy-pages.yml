@@ -4,6 +4,10 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Published stable release tag to redeploy. Leave blank to build main.
+        type: string
 
 permissions:
   contents: read
@@ -13,15 +17,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment: pages
+  build:
+    if: >-
+      (github.event_name == 'release' && !github.event.release.prerelease) ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.tag == '')
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ github.event.release.tag_name || 'main' }}
+          ref: ${{ github.ref }}
           persist-credentials: false
 
       - uses: pnpm/action-setup@v6.1.1
@@ -48,8 +56,75 @@ jobs:
       - name: Build documentation
         run: just docs-build
 
+      - name: Archive the static site
+        run: |
+          test -f docs/dist/index.html
+          test -f docs/dist/docs/index.html
+          test -f docs/dist/api-references/rust/index.html
+          test -f docs/dist/pagefind/pagefind.js
+          tar -czf comfit-docs.tgz -C docs/dist .
+
+      - name: Attach documentation to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload --repo "$GITHUB_REPOSITORY" --clobber -- "$RELEASE_TAG" comfit-docs.tgz
+
+      - uses: actions/upload-artifact@v7.0.2
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: comfit-docs
+          path: comfit-docs.tgz
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    if: >-
+      !cancelled() && (needs.build.result == 'success' ||
+      (needs.build.result == 'skipped' && github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' && inputs.tag != ''))
+    environment:
+      name: pages
+      url: https://comfit.pinanek.me/
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+
+    steps:
+      - name: Download documentation from the release
+        if: env.RELEASE_TAG != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh release view --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease --jq '.isDraft or .isPrerelease' -- "$RELEASE_TAG")" != false ]; then
+            echo '::error::Enter a published stable release tag.'
+            exit 1
+          fi
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern comfit-docs.tgz -- "$RELEASE_TAG"
+
+      - uses: actions/download-artifact@v8.0.2
+        if: env.RELEASE_TAG == ''
+        with:
+          name: comfit-docs
+
+      - name: Extract the static site
+        run: |
+          mkdir docs-site
+          tar -xzf comfit-docs.tgz -C docs-site
+          test -f docs-site/index.html
+          test -f docs-site/docs/index.html
+          test -f docs-site/api-references/rust/index.html
+          test -f docs-site/pagefind/pagefind.js
+
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: "26"
+          package-manager-cache: false
+
       - name: Deploy to Cloudflare Pages
-        run: npx wrangler@4 pages deploy docs/dist --project-name=comfit --branch=main
+        run: npx --yes wrangler@4 pages deploy docs-site --project-name=comfit --branch=main
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -244,6 +244,14 @@
     border-radius: var(--radius-xs);
     background: var(--c-accent);
     transform-origin: top;
+    opacity: 0;
+    scale: 1 0.95;
+    transition: opacity 240ms ease-out, scale 240ms ease-out;
+  }
+
+  .chapter[aria-current="step"] .chapterMarker {
+    opacity: 1;
+    scale: 1;
   }
 
   .inlineSample {

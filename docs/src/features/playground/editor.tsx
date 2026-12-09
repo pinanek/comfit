@@ -1,35 +1,31 @@
-"use client";
-
 import { EditorState } from "@codemirror/state";
 import { keymap, lineNumbers } from "@codemirror/view";
 import { basicSetup, EditorView } from "codemirror";
-import { useEffect, useEffectEvent, useRef } from "react";
+import { createEffect, onSettled } from "solid-js";
 import { comfitHighlighting, highlightingFromHtml, setHighlighting } from "./highlighting";
 import styles from "./playground.module.css";
 
-export function Editor({ value, onChange, onToggleLine, highlighting }: {
+export function Editor(props: {
   value: string;
   onChange: (value: string) => void;
   onToggleLine: (line: number) => void;
   highlighting: { source: string; html: string } | null;
 }) {
-  const host = useRef<HTMLDivElement>(null);
-  const view = useRef<EditorView | null>(null);
-  const handleChange = useEffectEvent(onChange);
-  const toggleLine = useEffectEvent(onToggleLine);
+  let host: HTMLDivElement;
+  let view: EditorView | undefined;
+  let syncingSource = false;
 
-  useEffect(() => {
-    if (!host.current) return;
-
-    const editor = new EditorView({
-      parent: host.current,
+  const mount = (value: string) =>
+    new EditorView({
+      parent: host,
+      doc: value,
       extensions: [
         basicSetup,
         lineNumbers({
           domEventHandlers: {
             mousedown: (editor, line, event) => {
               if (!(event instanceof MouseEvent) || event.button !== 0) return false;
-              toggleLine(editor.state.doc.lineAt(line.from).number);
+              props.onToggleLine(editor.state.doc.lineAt(line.from).number);
               return true;
             },
           },
@@ -37,7 +33,7 @@ export function Editor({ value, onChange, onToggleLine, highlighting }: {
         keymap.of([{
           key: "Mod-Shift-l",
           run: (editor) => {
-            toggleLine(editor.state.doc.lineAt(editor.state.selection.main.head).number);
+            props.onToggleLine(editor.state.doc.lineAt(editor.state.selection.main.head).number);
             return true;
           },
         }]),
@@ -51,36 +47,36 @@ export function Editor({ value, onChange, onToggleLine, highlighting }: {
           autocapitalize: "off",
         }),
         EditorView.updateListener.of((update) => {
-          if (update.docChanged) handleChange(update.state.doc.toString());
+          if (update.docChanged && !syncingSource) props.onChange(update.state.doc.toString());
         }),
       ],
     });
-    view.current = editor;
+  onSettled(() => () => view?.destroy());
 
-    return () => {
-      view.current = null;
-      editor.destroy();
-    };
-  }, []);
-
-  useEffect(() => {
-    const editor = view.current;
-    if (editor && editor.state.doc.toString() !== value) {
-      editor.dispatch({ changes: { from: 0, to: editor.state.doc.length, insert: value } });
+  createEffect(() => ({ value: props.value, highlighting: props.highlighting }), ({ value, highlighting }) => {
+    const editor = view ??= mount(value);
+    if (editor.state.doc.toString() !== value) {
+      syncingSource = true;
+      try {
+        editor.dispatch({ changes: { from: 0, to: editor.state.doc.length, insert: value } });
+      } finally {
+        syncingSource = false;
+      }
     }
-  }, [value]);
 
-  useEffect(() => {
-    const editor = view.current;
-    if (!editor) return;
     if (!highlighting) {
       editor.dispatch({ effects: setHighlighting.of(null) });
-      return;
+    } else if (highlighting.source === editor.state.doc.toString()) {
+      editor.dispatch({ effects: setHighlighting.of(highlightingFromHtml(highlighting.html, editor.state.doc)) });
     }
-    if (highlighting.source !== editor.state.doc.toString()) return;
+  });
 
-    editor.dispatch({ effects: setHighlighting.of(highlightingFromHtml(highlighting.html, editor.state.doc)) });
-  }, [highlighting, value]);
-
-  return <div ref={host} className={styles.editor} />;
+  return (
+    <div
+      ref={(element) => {
+        host = element;
+      }}
+      class={styles.editor}
+    />
+  );
 }

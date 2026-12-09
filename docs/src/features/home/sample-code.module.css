@@ -1,3 +1,15 @@
+@property --sample-ink {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .example[data-animated-ink] {
+    transition: --sample-ink 260ms ease-out;
+  }
+}
+
 .example {
   --code-font-size: clamp(0.9375rem, 1.2vw, 1.125rem);
   --code-line-height: calc(var(--code-font-size) + 0.625rem);

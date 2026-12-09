@@ -1,9 +1,6 @@
-"use client";
-
-import { animated, useSpring } from "@react-spring/web";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import type { JSX } from "@solidjs/web";
+import { createMemo, createSignal, onSettled } from "solid-js";
 import { SelectField } from "../../components/select-field";
-import { springConfig } from "../../lib/motion";
 import type { PlaygroundTheme } from "../playground/themes";
 import styles from "./home.module.css";
 import { type Output, SampleCode, type Scene } from "./sample-code";
@@ -24,15 +21,15 @@ const outputItems: { value: Output; label: string }[] = [
 const desktopStory = "(width >= 62rem) and (height >= 37rem) and (prefers-reduced-motion: no-preference)";
 const opening = { chapter: -1, beat: 0 };
 
-const descriptions: Record<Exclude<Scene, "opening">, ReactNode> = {
-  source: <p>A heading. A code block. A few lines of Rust. Comfit starts with the text you already have.</p>,
-  injection: (
+const descriptions: Record<Exclude<Scene, "opening">, () => JSX.Element> = {
+  source: () => <p>A heading. A code block. A few lines of Rust. Comfit starts with the text you already have.</p>,
+  injection: () => (
     <>
       <p>A Rust code block is still Rust, even inside Markdown.</p>
       <p>Comfit follows embedded languages so each part gets its own highlighting.</p>
     </>
   ),
-  roles: (
+  roles: () => (
     <>
       <p>Keywords, strings, functions, and local references have different jobs.</p>
       <p>
@@ -45,13 +42,13 @@ const descriptions: Record<Exclude<Scene, "opening">, ReactNode> = {
       </p>
     </>
   ),
-  theme: (
+  theme: () => (
     <>
       <p>Keep the highlighting. Change the presentation.</p>
       <p>Apply a theme, color nested brackets, or emphasize the lines you want readers to notice.</p>
     </>
   ),
-  output: (
+  output: () => (
     <>
       <p>Render HTML for a website, ANSI for a terminal, or tokens for your own interface.</p>
       <p>The shared highlighting engine is available through Rust, JavaScript, and Python integrations.</p>
@@ -59,20 +56,15 @@ const descriptions: Record<Exclude<Scene, "opening">, ReactNode> = {
   ),
 };
 
-function ChapterMarker({ active }: { active: boolean }) {
-  const motion = useSpring({ opacity: active ? 1 : 0, scaleY: active ? 1 : 0.95, config: springConfig });
-  return <animated.span aria-hidden="true" className={styles.chapterMarker} style={motion} />;
-}
+export function HomeStory(props: { themes: PlaygroundTheme[] }) {
+  const [themeChoice, setThemeChoice] = createSignal<string | undefined>(undefined, { name: "storyThemeChoice" });
+  const [outputChoice, setOutputChoice] = createSignal<Output | undefined>(undefined, { name: "storyOutputChoice" });
+  const [position, setPosition] = createSignal(opening, { name: "storyPosition" });
+  const [siteDark, setSiteDark] = createSignal(false, { name: "storyDarkMode" });
+  const sections: HTMLElement[] = [];
+  let frame: number | undefined;
 
-export function HomeStory({ themes }: { themes: PlaygroundTheme[] }) {
-  const [themeChoice, setThemeChoice] = useState<string>();
-  const [outputChoice, setOutputChoice] = useState<Output>();
-  const [position, setPosition] = useState(opening);
-  const [siteDark, setSiteDark] = useState(false);
-  const sections = useRef<(HTMLElement | null)[]>([]);
-  const frame = useRef<number | undefined>(undefined);
-
-  useEffect(() => {
+  onSettled(() => {
     const media = window.matchMedia(desktopStory);
     const root = document.documentElement;
     const syncSiteTheme = () => setSiteDark(root.classList.contains("dark"));
@@ -81,7 +73,7 @@ export function HomeStory({ themes }: { themes: PlaygroundTheme[] }) {
     syncSiteTheme();
 
     const measure = () => {
-      frame.current = undefined;
+      frame = undefined;
       if (!media.matches) {
         setPosition(opening);
         return;
@@ -89,7 +81,7 @@ export function HomeStory({ themes }: { themes: PlaygroundTheme[] }) {
 
       const anchor = window.innerHeight * 0.42;
       let next = opening;
-      for (const [chapter, section] of sections.current.entries()) {
+      for (const [chapter, section] of sections.entries()) {
         const bounds = section?.getBoundingClientRect();
         if (!bounds || bounds.top > anchor) break;
         const beat = Math.min(2, Math.floor(3 * (anchor - bounds.top) / bounds.height));
@@ -100,7 +92,7 @@ export function HomeStory({ themes }: { themes: PlaygroundTheme[] }) {
     };
 
     const schedule = () => {
-      if (frame.current === undefined) frame.current = requestAnimationFrame(measure);
+      if (frame === undefined) frame = requestAnimationFrame(measure);
     };
 
     schedule();
@@ -109,21 +101,23 @@ export function HomeStory({ themes }: { themes: PlaygroundTheme[] }) {
     media.addEventListener("change", schedule);
 
     return () => {
-      if (frame.current !== undefined) {
-        cancelAnimationFrame(frame.current);
-        frame.current = undefined;
+      if (frame !== undefined) {
+        cancelAnimationFrame(frame);
+        frame = undefined;
       }
       observer.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       media.removeEventListener("change", schedule);
     };
-  }, []);
+  });
 
-  const scene = chapters[position.chapter]?.scene ?? "opening";
-  const selectedTheme = (id: string) => themes.find((theme) => theme.id === id)?.theme;
-  const themeId = themeChoice ?? (siteDark ? "catppina-dark" : "catppina-light");
-  const output = outputChoice ?? (scene === "output" ? outputItems[position.beat]!.value : "html");
+  const scene = createMemo(() => chapters[position().chapter]?.scene ?? "opening");
+  const selectedTheme = (id: string) => props.themes.find((theme) => theme.id === id)?.theme;
+  const themeId = createMemo(() => themeChoice() ?? (siteDark() ? "catppina-dark" : "catppina-light"));
+  const output = createMemo(() =>
+    outputChoice() ?? (scene() === "output" ? outputItems[position().beat]!.value : "html")
+  );
 
   const showPreview = (chapter: number) => {
     if (window.matchMedia(desktopStory).matches) {
@@ -132,48 +126,47 @@ export function HomeStory({ themes }: { themes: PlaygroundTheme[] }) {
   };
 
   const panelTheme = (panelScene: Scene) => {
-    if (panelScene === "theme") return selectedTheme(themeId);
+    if (panelScene === "theme") return selectedTheme(themeId());
     if (panelScene === "output") {
-      return selectedTheme(output === "ansi" ? "catppina-dark" : themeId);
+      return selectedTheme(output() === "ansi" ? "catppina-dark" : themeId());
     }
     return undefined;
   };
 
   return (
-    <section className={styles.story} aria-label="From source to screen">
-      <div className={styles.stage}>
+    <section class={styles.story} aria-label="From source to screen">
+      <div class={styles.stage}>
         <SampleCode
-          scene={scene}
-          role={position.beat}
-          rustFocus={scene === "injection" && position.beat > 0}
-          emphasize={scene === "theme" && position.beat === 2}
-          output={output}
-          theme={panelTheme(scene)}
+          scene={scene()}
+          role={position().beat}
+          rustFocus={scene() === "injection" && position().beat > 0}
+          emphasize={scene() === "theme" && position().beat === 2}
+          output={output()}
+          theme={panelTheme(scene())}
           animatedInk
         />
       </div>
 
-      <div className={styles.chapters}>
+      <div class={styles.chapters}>
         {chapters.map(({ scene, title }, index) => (
           <article
-            className={styles.chapter}
-            key={scene}
-            aria-current={index === position.chapter ? "step" : undefined}
+            class={styles.chapter}
+            aria-current={index === position().chapter ? "step" : undefined}
             ref={(section) => {
-              sections.current[index] = section;
+              sections[index] = section;
             }}
           >
-            <div className={styles.chapterContent}>
-              <ChapterMarker active={index === position.chapter} />
+            <div class={styles.chapterContent}>
+              <span aria-hidden="true" class={styles.chapterMarker} />
               <h2>{title}</h2>
-              {descriptions[scene]}
+              {descriptions[scene]()}
 
               {scene === "theme" && (
-                <div className={styles.control}>
+                <div class={styles.control}>
                   <SelectField
                     label="Theme"
-                    items={themes.map(({ id, theme }) => ({ value: id, label: theme.name ?? id }))}
-                    value={themeId}
+                    items={props.themes.map(({ id, theme }) => ({ value: id, label: theme.name ?? id }))}
+                    value={themeId()}
                     onValueChange={(value) => {
                       setThemeChoice(value);
                       showPreview(index);
@@ -183,11 +176,11 @@ export function HomeStory({ themes }: { themes: PlaygroundTheme[] }) {
               )}
 
               {scene === "output" && (
-                <div className={styles.control}>
+                <div class={styles.control}>
                   <SelectField
                     label="Output format"
                     items={outputItems}
-                    value={output}
+                    value={output()}
                     onValueChange={(value) => {
                       setOutputChoice(value);
                       showPreview(index);
@@ -197,12 +190,12 @@ export function HomeStory({ themes }: { themes: PlaygroundTheme[] }) {
               )}
             </div>
 
-            <div className={styles.inlineSample}>
+            <div class={styles.inlineSample}>
               <SampleCode
                 scene={scene}
                 rustFocus={scene === "injection"}
                 emphasize={scene === "theme"}
-                output={output}
+                output={output()}
                 theme={panelTheme(scene)}
               />
             </div>

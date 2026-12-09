@@ -1,0 +1,4 @@
+/* Docskit 0.4 keeps every code panel mounted for prerendering. */
+[role="tabpanel"][data-orientation]:not([data-selected]) {
+  display: none;
+}

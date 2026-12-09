@@ -1,13 +1,10 @@
 import type { Theme } from "@comfit/wasm";
-import { components } from "@pinanek/docskit/mdx";
-import { animated, useReducedMotion, useSpring } from "@react-spring/web";
-import { type CSSProperties, Fragment, useRef } from "react";
-import { springConfig } from "../../lib/motion";
+import { CodeBlock } from "@pinanek/docskit/mdx";
+import type { JSX } from "@solidjs/web";
+import { createMemo, Show } from "solid-js";
 import { sampleLines, sampleSource } from "./sample";
 import styles from "./sample-code.module.css";
 import { TokenCallout } from "./token-callout";
-
-const { pre: CodeBlock } = components;
 
 export type Scene = "opening" | "source" | "injection" | "roles" | "theme" | "output";
 export type Output = "html" | "ansi" | "tokens";
@@ -94,112 +91,107 @@ interface SampleCodeProps {
   animatedInk?: boolean;
 }
 
-export function SampleCode({
-  scene = "opening",
-  role = 2,
-  rustFocus = false,
-  emphasize = false,
-  output = "html",
-  theme,
-  animatedInk = false,
-}: SampleCodeProps) {
-  const container = useRef<HTMLDivElement>(null);
-  const isOutput = scene === "output";
-  const title = isOutput ? { html: "HTML preview", ansi: "ANSI preview", tokens: "Token excerpt" }[output] : "Markdown";
-  const neutral = scene === "source" || scene === "injection" && !rustFocus;
-  const reducedMotion = useReducedMotion();
-  const { ink } = useSpring({
-    ink: neutral ? 0 : 100,
-    immediate: !animatedInk || reducedMotion !== false,
-    config: springConfig,
+export function SampleCode(props: SampleCodeProps) {
+  const scene = () => props.scene ?? "opening";
+  const role = () => props.role ?? 2;
+  const output = () => props.output ?? "html";
+  const isOutput = () => scene() === "output";
+  const title = () =>
+    isOutput() ? { html: "HTML preview", ansi: "ANSI preview", tokens: "Token excerpt" }[output()] : "Markdown";
+  const neutral = () => scene() === "source" || scene() === "injection" && !props.rustFocus;
+  const panelStyle = createMemo(() =>
+    ({
+      "--c-bg": cssColor(props.theme?.default?.bg),
+      "--c-text": cssColor(props.theme?.default?.fg),
+      "--c-text-muted": cssColor(props.theme?.styles?.comment?.fg),
+      "--c-bg-hover": cssColor(props.theme?.lineHighlight?.bg),
+      "--c-bg-muted": cssColor(props.theme?.lineHighlight?.bg),
+      "--c-border": cssColor(props.theme?.lineHighlight?.bg),
+      "--c-button-bg": cssColor(props.theme?.default?.bg),
+      "--c-button-bg-hover": cssColor(props.theme?.lineHighlight?.bg),
+      "--c-button-bg-active": props.theme ? "color-mix(in oklab, var(--c-text) 14%, var(--c-bg))" : undefined,
+      "--c-button-text": cssColor(props.theme?.styles?.comment?.fg),
+      "--c-button-text-hover": cssColor(props.theme?.default?.fg),
+      "--c-code-number": cssColor(props.theme?.styles?.comment?.fg),
+      "--sample-ink": neutral() ? "0%" : "100%",
+    }) as JSX.CSSProperties
+  );
+  const copyText = createMemo(() => {
+    const format = output();
+    return isOutput() && format !== "tokens" ? sampleOutput(format, props.theme) : sampleSource;
   });
-  const themeStyle = {
-    "--c-bg": cssColor(theme?.default?.bg),
-    "--c-text": cssColor(theme?.default?.fg),
-    "--c-text-muted": cssColor(theme?.styles?.comment?.fg),
-    "--c-bg-hover": cssColor(theme?.lineHighlight?.bg),
-    "--c-bg-muted": cssColor(theme?.lineHighlight?.bg),
-    "--c-border": cssColor(theme?.lineHighlight?.bg),
-    "--c-button-bg": cssColor(theme?.default?.bg),
-    "--c-button-bg-hover": cssColor(theme?.lineHighlight?.bg),
-    "--c-button-bg-active": theme ? "color-mix(in oklab, var(--c-text) 14%, var(--c-bg))" : undefined,
-    "--c-button-text": cssColor(theme?.styles?.comment?.fg),
-    "--c-button-text-hover": cssColor(theme?.default?.fg),
-    "--c-code-number": cssColor(theme?.styles?.comment?.fg),
-  } as CSSProperties;
-  const panelStyle = { ...themeStyle, "--sample-ink": ink.to((value) => `${value}%`) };
-
-  if (isOutput && output === "tokens") {
-    return (
-      <div className={styles.example} data-scene="output" data-output="tokens">
-        <CodeBlock data-code={tokenJson} data-title={title} data-language="json" className={styles.code}>
-          <code>{tokenJson}</code>
-        </CodeBlock>
-      </div>
-    );
-  }
 
   return (
-    <animated.div
-      ref={container}
-      className={styles.example}
-      data-scene={scene}
-      data-output={isOutput ? output : undefined}
-      data-rust-focus={rustFocus || undefined}
-      style={panelStyle}
+    <Show
+      when={!isOutput() || output() !== "tokens"}
+      fallback={
+        <div class={styles.example} data-scene="output" data-output="tokens">
+          <CodeBlock data-code={tokenJson} data-title={title()} data-language="json" class={styles.code}>
+            <code>{tokenJson}</code>
+          </CodeBlock>
+        </div>
+      }
     >
-      <CodeBlock
-        data-code={isOutput && output !== "tokens" ? sampleOutput(output, theme) : sampleSource}
-        data-title={title}
-        data-language={scene === "opening" || rustFocus ? "rust" : isOutput ? "markdown" : ""}
-        className={styles.code}
+      <div
+        class={styles.example}
+        data-scene={scene()}
+        data-output={isOutput() ? output() : undefined}
+        data-rust-focus={props.rustFocus ? "" : undefined}
+        data-animated-ink={props.animatedInk ? "" : undefined}
+        style={panelStyle()}
       >
-        <code>
-          {sampleLines.map((line, lineIndex) => (
-            <Fragment key={lineIndex}>
-              {lineIndex > 0 && "\n"}
-              <span
-                className={emphasize && lineIndex === 4 ? "syntax-line syntax-line-highlight" : "syntax-line"}
-                data-region={lineIndex === 0
-                  ? "heading"
-                  : lineIndex === 2
-                  ? "fence-start"
-                  : lineIndex === 8
-                  ? "fence-end"
-                  : lineIndex > 2
-                  ? "fence"
-                  : undefined}
-                data-embedded={lineIndex > 2 && lineIndex < 8 || undefined}
-              >
-                {line.map(([text, capture, rainbow], tokenIndex) => {
-                  const syntax = capture?.split(".").map((_, index, parts) =>
-                    `syntax-${parts.slice(0, index + 1).join("-")}`
-                  ).join(" ");
-                  const bracket = scene === "opening" || emphasize ? rainbow : undefined;
-                  const classes = bracket === undefined ? syntax : `${syntax} syntax-rainbow-${bracket}`;
-                  const tokenRole = text === "let" ? 0 : text === "\"Comfit\"" ? 1 : text === "name" ? 2 : undefined;
-                  const focused = scene === "roles" && tokenRole === role;
-                  const muted = scene === "roles" && tokenRole !== undefined && tokenRole > role;
-                  return (
-                    <span
-                      className={classes}
-                      data-focused={focused || undefined}
-                      data-muted={muted || undefined}
-                      style={{ "--token-ink": tokenColor(theme, capture, bracket) } as CSSProperties}
-                      key={tokenIndex}
-                    >
-                      {text}
-                    </span>
-                  );
-                })}
-              </span>
-            </Fragment>
-          ))}
-        </code>
-      </CodeBlock>
-      {scene === "roles" && (
-        <TokenCallout container={container} label={tokenRoles[role]!} role={role} animate={animatedInk} />
-      )}
-    </animated.div>
+        <CodeBlock
+          data-code={copyText()}
+          data-title={title()}
+          data-language={scene() === "opening" || props.rustFocus ? "rust" : isOutput() ? "markdown" : ""}
+          class={styles.code}
+        >
+          <code>
+            {sampleLines.map((line, lineIndex) => (
+              <>
+                {lineIndex > 0 && "\n"}
+                <span
+                  class={props.emphasize && lineIndex === 4 ? "syntax-line syntax-line-highlight" : "syntax-line"}
+                  data-region={lineIndex === 0
+                    ? "heading"
+                    : lineIndex === 2
+                    ? "fence-start"
+                    : lineIndex === 8
+                    ? "fence-end"
+                    : lineIndex > 2
+                    ? "fence"
+                    : undefined}
+                  data-embedded={lineIndex > 2 && lineIndex < 8 || undefined}
+                >
+                  {line.map(([text, capture, rainbow]) => {
+                    const syntax = capture?.split(".").map((_, index, parts) =>
+                      `syntax-${parts.slice(0, index + 1).join("-")}`
+                    ).join(" ");
+                    const bracket = () => scene() === "opening" || props.emphasize ? rainbow : undefined;
+                    const classes = () => bracket() === undefined ? syntax : `${syntax} syntax-rainbow-${bracket()}`;
+                    const tokenRole = text === "let" ? 0 : text === "\"Comfit\"" ? 1 : text === "name" ? 2 : undefined;
+                    const focused = () => scene() === "roles" && tokenRole === role();
+                    const muted = () => scene() === "roles" && tokenRole !== undefined && tokenRole > role();
+                    return (
+                      <span
+                        class={classes()}
+                        data-focused={focused() ? "" : undefined}
+                        data-muted={muted() ? "" : undefined}
+                        style={{ "--token-ink": tokenColor(props.theme, capture, bracket()) ?? "" }}
+                      >
+                        {text}
+                      </span>
+                    );
+                  })}
+                </span>
+              </>
+            ))}
+          </code>
+        </CodeBlock>
+        <Show when={scene() === "roles"}>
+          <TokenCallout label={tokenRoles[role()]!} role={role()} animate={props.animatedInk ?? false} />
+        </Show>
+      </div>
+    </Show>
   );
 }

@@ -1,3 +1,3 @@
-export const springConfig = { tension: 300, friction: 40, mass: 1 } as const;
+import { spring } from "animejs/easings/spring";
 
-export const feedbackSpringConfig = { tension: 500, friction: 50, mass: 1 } as const;
+export const calloutSpring = spring({ stiffness: 300, damping: 40, mass: 1 });

@@ -12,7 +12,8 @@
     "skipLibCheck": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
-    "jsx": "react-jsx"
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web"
   },
   "exclude": [
     "node_modules",

@@ -3,7 +3,7 @@ import baseConfig from "../oxlint.config.ts";
 
 export default defineConfig({
   extends: [baseConfig],
-  plugins: ["react", "jsx-a11y"],
+  plugins: ["jsx-a11y"],
   categories: {
     correctness: "error",
   },

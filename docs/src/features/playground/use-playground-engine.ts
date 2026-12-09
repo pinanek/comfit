@@ -1,39 +1,50 @@
-"use client";
-
-import { startTransition, useEffect, useRef, useState } from "react";
+import { createEffect, createSignal, onSettled } from "solid-js";
 import type { HighlightRequest, HighlightResponse } from "./engine.worker";
 
-export function usePlaygroundEngine(
-  { source, language, theme, rainbow, highlightedLines }: Omit<HighlightRequest, "id">,
-) {
-  const [highlighting, setHighlighting] = useState<Extract<HighlightResponse, { type: "highlight" }> | null>(null);
-  const [result, setResult] = useState<Exclude<HighlightResponse, { type: "highlight" }> | null>(null);
-  const [pending, setPending] = useState<"highlight" | "output" | false>("highlight");
-  const [retry, setRetry] = useState(0);
-  const workerRef = useRef<Worker | null>(null);
-  const requestId = useRef(0);
+export function usePlaygroundEngine(options: () => Omit<HighlightRequest, "id">) {
+  const [highlighting, setHighlighting] = createSignal<Extract<HighlightResponse, { type: "highlight" }> | null>(
+    null,
+    { name: "playgroundHighlighting" },
+  );
+  const [result, setResult] = createSignal<Exclude<HighlightResponse, { type: "highlight" }> | null>(
+    null,
+    { name: "playgroundResult" },
+  );
+  const [pending, setPending] = createSignal<"highlight" | "output" | false>("highlight", {
+    name: "playgroundPending",
+  });
+  const [activeWorker, setActiveWorker] = createSignal<Worker | undefined>(undefined, { name: "playgroundWorker" });
+  let worker: Worker | undefined;
+  let requestId = 0;
 
-  useEffect(() => {
-    const fail = (error: unknown) => {
-      setHighlighting(null);
-      setResult({
-        type: "error",
-        id: requestId.current,
-        error: error instanceof Error ? error.message : String(error),
-      });
-      setPending(false);
-    };
+  const fail = (error: unknown) => {
+    setHighlighting(null);
+    setResult({
+      type: "error",
+      id: requestId,
+      error: error instanceof Error ? error.message : String(error),
+    });
+    setPending(false);
+  };
 
-    let worker: Worker;
+  const startWorker = () => {
+    worker?.terminate();
+    requestId++;
+
+    let next: Worker;
     try {
-      worker = new Worker(new URL("./engine.worker.ts", import.meta.url), { type: "module" });
+      next = new Worker(new URL("./engine.worker.ts", import.meta.url), { type: "module" });
     } catch (error) {
+      worker = undefined;
+      setActiveWorker(undefined);
       fail(error);
       return;
     }
-    workerRef.current = worker;
-    worker.onmessage = ({ data }: MessageEvent<HighlightResponse>) => {
-      if (data.id !== requestId.current) return;
+
+    worker = next;
+    setActiveWorker(next);
+    next.onmessage = ({ data }: MessageEvent<HighlightResponse>) => {
+      if (worker !== next || data.id !== requestId) return;
       if (data.type === "highlight") {
         setHighlighting(data);
         setResult((previous) => previous?.type === "error" ? null : previous);
@@ -41,59 +52,63 @@ export function usePlaygroundEngine(
       } else if (data.type === "error") {
         fail(data.error);
       } else {
-        startTransition(() => {
-          setResult(data);
-          setPending(false);
-        });
+        setResult(data);
+        setPending(false);
       }
     };
-    worker.onerror = (event) => {
+    next.onerror = (event) => {
       event.preventDefault();
-      worker.terminate();
-      workerRef.current = null;
+      if (worker !== next) return;
+      next.terminate();
+      worker = undefined;
+      setActiveWorker(undefined);
       fail(event.message || "The highlighting worker could not start.");
     };
+  };
 
+  onSettled(() => {
+    startWorker();
     return () => {
-      worker.terminate();
-      workerRef.current = null;
+      worker?.terminate();
+      worker = undefined;
     };
-  }, [retry]);
+  });
 
-  useEffect(() => {
-    if (!workerRef.current) return;
-    const id = ++requestId.current;
-    if (source.length > 100_000) {
-      setResult({ type: "error", id, error: "Please keep the source under 100,000 characters." });
-      setPending(false);
+  createEffect(() => ({ active: activeWorker(), request: options() }), ({ active, request }) => {
+    if (!active) return;
+
+    const id = ++requestId;
+    if (request.source.length > 100_000) {
+      fail("Please keep the source under 100,000 characters.");
       return;
     }
 
     setPending("highlight");
     const timer = setTimeout(() => {
-      const lineCount = source.split("\n").length;
-      const request: HighlightRequest = {
-        id,
-        source,
-        language,
-        theme,
-        rainbow,
-        highlightedLines: highlightedLines.filter((line) => line <= lineCount),
-      };
-      workerRef.current?.postMessage(request);
+      const lineCount = request.source.split("\n").length;
+      active.postMessage(
+        {
+          ...request,
+          id,
+          highlightedLines: request.highlightedLines.filter((line) => line <= lineCount),
+        } satisfies HighlightRequest,
+      );
     }, 25);
 
     return () => clearTimeout(timer);
-  }, [source, language, theme, rainbow, highlightedLines, retry]);
-
-  const output = result?.type === "output" ? result : null;
-  const error = result?.type === "error" ? result.error : null;
+  });
 
   return {
     highlighting,
-    output,
-    error,
+    output: () => {
+      const value = result();
+      return value?.type === "output" ? value : null;
+    },
+    error: () => {
+      const value = result();
+      return value?.type === "error" ? value.error : null;
+    },
     pending,
-    retry: () => setRetry((attempt) => attempt + 1),
+    retry: startWorker,
   };
 }

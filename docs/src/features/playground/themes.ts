@@ -19,7 +19,7 @@ const lineColors: Record<string, string> = {
 
 export const playgroundThemes: PlaygroundTheme[] = Object.entries(sources).map(([path, source]) => {
   const id = path.split("/").at(-1)!.replace(".toml", "");
-  // TOML tables have null prototypes; RSC props require plain objects.
+  // Normalize TOML tables to plain objects before sending themes to the worker.
   const theme = JSON.parse(JSON.stringify(parse(source))) as Theme;
 
   // Use capture colors when the bundled theme has no bracket palette.

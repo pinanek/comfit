@@ -352,6 +352,27 @@
   place-items: center;
 }
 
+.resetSuccess {
+  opacity: 0;
+  scale: 0.5;
+}
+
+.resetButton[data-loaded] .resetIdle {
+  opacity: 0;
+  scale: 0.65;
+}
+
+.resetButton[data-loaded] .resetSuccess {
+  opacity: 1;
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .resetButton[data-pointer-load] .resetIcon {
+    transition: opacity 180ms ease-out, scale 180ms ease-out;
+  }
+}
+
 .status {
   position: absolute;
   inline-size: 1px;
@@ -366,7 +387,7 @@
   color: var(--c-text);
 }
 
-.tab[data-active] {
+.tab[data-selected] {
   color: var(--c-accent);
   box-shadow: inset 0 -2px var(--c-accent);
 }

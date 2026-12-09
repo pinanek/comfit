@@ -1,60 +1,67 @@
-"use client";
-
-import { Field } from "@base-ui/react/field";
-import { Select } from "@base-ui/react/select";
-import { Check, ChevronDown } from "lucide-react";
-import { useState } from "react";
-import { isPointerActivation } from "../lib/pointer-activation";
+import * as Select from "@kobalte/core/select";
+import Check from "@lucide/solid/icons/check";
+import ChevronDown from "@lucide/solid/icons/chevron-down";
+import { createMemo, createSignal } from "solid-js";
 import styles from "./select-field.module.css";
 
-export function SelectField<Value extends string>({ label, items, value, onValueChange, compact = false }: {
+interface Option<Value extends string> {
+  value: Value;
+  label: string;
+}
+
+export function SelectField<Value extends string>(props: {
   label: string;
   compact?: boolean;
-  items: { value: Value; label: string }[];
+  items: Option<Value>[];
   value: Value;
   onValueChange: (value: Value) => void;
 }) {
-  const [pointerOpen, setPointerOpen] = useState(false);
+  const selected = createMemo(() => props.items.find((item) => item.value === props.value));
+  const [pointerOpen, setPointerOpen] = createSignal(false, { name: "selectPointerOpen" });
 
   return (
-    <Field.Root className={styles.field} data-compact={compact || undefined}>
-      <Field.Label className={compact ? styles.hiddenLabel : undefined}>{label}</Field.Label>
-      <Select.Root
-        items={items}
-        value={value}
-        onOpenChange={(open, { event }) => setPointerOpen(open && isPointerActivation(event))}
-        onValueChange={(next) => {
-          if (next !== null) onValueChange(next);
-        }}
+    <Select.Root<Option<Value>>
+      class={styles.field}
+      data-compact={props.compact ? "" : undefined}
+      options={props.items}
+      optionValue="value"
+      optionTextValue="label"
+      value={selected()}
+      onChange={(next) => {
+        if (next) props.onValueChange(next.value);
+      }}
+      onOpenChange={(open) => {
+        if (!open) setPointerOpen(false);
+      }}
+      placement="bottom-start"
+      gutter={6}
+      overflowPadding={12}
+      fitViewport
+      itemComponent={(item) => (
+        <Select.Item item={item.item} class={styles.selectItem}>
+          <Select.ItemLabel>{item.item.rawValue.label}</Select.ItemLabel>
+          <Select.ItemIndicator class={styles.selectIcon}>
+            <Check size={16} aria-hidden="true" />
+          </Select.ItemIndicator>
+        </Select.Item>
+      )}
+    >
+      <Select.Label class={props.compact ? styles.hiddenLabel : undefined}>{props.label}</Select.Label>
+      <Select.Trigger
+        class={[styles.control, styles.selectTrigger]}
+        onPointerDown={() => setPointerOpen(true)}
+        onKeyDown={() => setPointerOpen(false)}
       >
-        <Select.Trigger className={`${styles.control} ${styles.selectTrigger}`}>
-          <Select.Value className={styles.selectValue} />
-          <Select.Icon className={styles.selectIcon}>
-            <ChevronDown size={compact ? 12 : 16} aria-hidden="true" />
-          </Select.Icon>
-        </Select.Trigger>
-        <Select.Portal>
-          <Select.Positioner
-            className={styles.selectPositioner}
-            sideOffset={6}
-            collisionPadding={12}
-            alignItemWithTrigger
-          >
-            <Select.Popup className={styles.selectPopup} data-pointer-open={pointerOpen || undefined}>
-              <Select.List>
-                {items.map((item) => (
-                  <Select.Item key={item.value} value={item.value} className={styles.selectItem}>
-                    <Select.ItemText>{item.label}</Select.ItemText>
-                    <Select.ItemIndicator className={styles.selectIcon}>
-                      <Check size={16} aria-hidden="true" />
-                    </Select.ItemIndicator>
-                  </Select.Item>
-                ))}
-              </Select.List>
-            </Select.Popup>
-          </Select.Positioner>
-        </Select.Portal>
-      </Select.Root>
-    </Field.Root>
+        <Select.Value class={styles.selectValue}>{selected()?.label}</Select.Value>
+        <Select.Icon class={styles.selectIcon}>
+          <ChevronDown size={props.compact ? 12 : 16} aria-hidden="true" />
+        </Select.Icon>
+      </Select.Trigger>
+      <Select.Portal>
+        <Select.Content class={styles.selectPopup} data-pointer-open={pointerOpen() ? "" : undefined}>
+          <Select.Listbox />
+        </Select.Content>
+      </Select.Portal>
+    </Select.Root>
   );
 }

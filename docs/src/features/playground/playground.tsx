@@ -1,184 +1,177 @@
-"use client";
-
-import { Button } from "@base-ui/react/button";
-import { Tabs } from "@base-ui/react/tabs";
-import { components } from "@pinanek/docskit/mdx";
-import { animated, useReducedMotion, useSpring } from "@react-spring/web";
-import { Check, Rainbow, RotateCcw } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import * as Tabs from "@kobalte/core/tabs";
+import Check from "@lucide/solid/icons/check";
+import Rainbow from "@lucide/solid/icons/rainbow";
+import RotateCcw from "@lucide/solid/icons/rotate-ccw";
+import { CodeBlock } from "@pinanek/docskit/mdx";
+import { createMemo, createSignal, onSettled, Show } from "solid-js";
 import { SelectField } from "../../components/select-field";
-import { feedbackSpringConfig } from "../../lib/motion";
 import { Editor } from "./editor";
 import { type LanguageId, languages } from "./languages";
 import styles from "./playground.module.css";
 import type { PlaygroundTheme } from "./themes";
 import { usePlaygroundEngine } from "./use-playground-engine";
 
-const { pre: CodeBlock } = components;
-
 const outputFormats = [
   { value: "html", label: "HTML", description: "Generated HTML" },
   { value: "tokens", label: "Tokens", description: "Token JSON" },
 ] as const;
 
-export function Playground({ themes }: { themes: PlaygroundTheme[] }) {
-  const [language, setLanguage] = useState<LanguageId>("rust");
-  const [sources, setSources] = useState(() =>
-    Object.fromEntries(languages.map(({ id, sample }) => [id, sample])) as Record<LanguageId, string>
+export function Playground(props: { themes: PlaygroundTheme[] }) {
+  const [language, setLanguage] = createSignal<LanguageId>("rust", { name: "playgroundLanguage" });
+  const [sources, setSources] = createSignal(
+    Object.fromEntries(languages.map(({ id, sample }) => [id, sample])) as Record<LanguageId, string>,
+    { name: "playgroundSources" },
   );
-  const [themeId, setThemeId] = useState("catppina-dark");
-  const [rainbow, setRainbow] = useState(true);
-  const [highlightedLines, setHighlightedLines] = useState<number[]>([]);
-  const [view, setView] = useState("html");
-  const [loaded, setLoaded] = useState(false);
-  const [pointerLoad, setPointerLoad] = useState(false);
-  const loadTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const reducedMotion = useReducedMotion();
-  const { loadProgress } = useSpring({
-    loadProgress: loaded ? 1 : 0,
-    immediate: !pointerLoad || reducedMotion !== false,
-    config: feedbackSpringConfig,
-  });
-  const source = sources[language];
-  const currentLanguage = languages.find(({ id }) => id === language)!;
-  const theme = themes.find(({ id }) => id === themeId)?.theme;
-  const { highlighting, output, error, pending, retry } = usePlaygroundEngine({
-    source,
-    language,
-    theme,
-    rainbow,
-    highlightedLines,
+  const [themeId, setThemeId] = createSignal("catppina-dark", { name: "playgroundTheme" });
+  const [rainbow, setRainbow] = createSignal(true, { name: "playgroundRainbow" });
+  const [highlightedLines, setHighlightedLines] = createSignal<number[]>([], { name: "playgroundHighlightedLines" });
+  const [view, setView] = createSignal("html", { name: "playgroundOutputView" });
+  const [loaded, setLoaded] = createSignal(false, { name: "playgroundExampleLoaded" });
+  const [pointerLoad, setPointerLoad] = createSignal(false, { name: "playgroundPointerLoad" });
+  let loadTimer: ReturnType<typeof setTimeout> | undefined;
+  const source = createMemo(() => sources()[language()]);
+  const theme = createMemo(() => props.themes.find(({ id }) => id === themeId())?.theme);
+  const { highlighting, output, error, pending, retry } = usePlaygroundEngine(() => ({
+    source: source(),
+    language: language(),
+    theme: theme(),
+    rainbow: rainbow(),
+    highlightedLines: highlightedLines(),
+  }));
+
+  const updateSource = (id: LanguageId, value: string) => {
+    setSources((previous) => previous[id] === value ? previous : { ...previous, [id]: value });
+  };
+
+  const editorHighlighting = createMemo(() => {
+    const current = highlighting();
+    return !error() && current?.language === language() ? current : null;
   });
 
-  const updateSource = useCallback((value: string) => {
-    setSources((previous) => previous[language] === value ? previous : { ...previous, [language]: value });
-  }, [language]);
-
-  const toggleLine = useCallback((line: number) => {
+  const toggleLine = (line: number) => {
     setHighlightedLines((previous) => {
       const selected = new Set(previous);
       if (selected.has(line)) selected.delete(line);
       else selected.add(line);
       return [...selected].sort((left, right) => left - right);
     });
-  }, []);
+  };
 
-  useEffect(() => () => clearTimeout(loadTimer.current), []);
+  onSettled(() => () => clearTimeout(loadTimer));
 
-  const loadLabel = loaded ? "Example loaded" : "Load example";
+  const loadLabel = () => loaded() ? "Example loaded" : "Load example";
 
   return (
-    <div className={styles.playground}>
-      <div className={styles.intro}>
+    <div class={styles.playground}>
+      <div class={styles.intro}>
         <h1>Playground</h1>
         <p>Edit code and inspect Comfit’s HTML and tokens. Everything runs in your browser.</p>
       </div>
 
-      <div className={styles.workspace}>
-        <section className={styles.pane} aria-label="Source code">
-          <div className={styles.paneHeader}>
+      <div class={styles.workspace}>
+        <section class={styles.pane} aria-label="Source code">
+          <div class={styles.paneHeader}>
             <SelectField
               compact
               label="Theme"
-              items={themes.map(({ id, theme }) => ({ value: id, label: theme.name ?? id }))}
-              value={themeId}
+              items={props.themes.map(({ id, theme }) => ({ value: id, label: theme.name ?? id }))}
+              value={themeId()}
               onValueChange={setThemeId}
             />
-            <Button
+            <button
               type="button"
-              className={styles.rainbowToggle}
+              class={styles.rainbowToggle}
               aria-label="Rainbow brackets"
-              aria-pressed={rainbow}
+              aria-pressed={rainbow() ? "true" : "false"}
               title="Rainbow brackets"
               onClick={() => setRainbow((previous) => !previous)}
             >
               <Rainbow size={14} aria-hidden="true" />
               <span>Rainbow</span>
-            </Button>
+            </button>
             <SelectField
               compact
               label="Language"
               items={languages.map(({ id, name }) => ({ value: id, label: name }))}
-              value={language}
+              value={language()}
               onValueChange={setLanguage}
             />
           </div>
-          <div className={styles.editorBody}>
-            <Button
+          <div class={styles.editorBody}>
+            <button
               type="button"
-              className={styles.resetButton}
-              aria-label={loadLabel}
-              title={loadLabel}
-              data-loaded={loaded || undefined}
+              class={styles.resetButton}
+              aria-label={loadLabel()}
+              title={loadLabel()}
+              data-loaded={loaded() ? "" : undefined}
+              data-pointer-load={pointerLoad() ? "" : undefined}
               onClick={(event) => {
-                clearTimeout(loadTimer.current);
-                updateSource(currentLanguage.sample);
+                clearTimeout(loadTimer);
+                const id = language();
+                updateSource(id, languages.find((entry) => entry.id === id)!.sample);
                 setPointerLoad(event.detail > 0);
                 setLoaded(true);
-                loadTimer.current = setTimeout(() => setLoaded(false), 2000);
+                loadTimer = setTimeout(() => setLoaded(false), 2000);
               }}
             >
-              <animated.span
-                className={styles.resetIcon}
-                aria-hidden="true"
-                style={{ opacity: loadProgress.to((value) => 1 - value), scale: loadProgress.to([0, 1], [1, 0.65]) }}
-              >
+              <span class={[styles.resetIcon, styles.resetIdle]} aria-hidden="true">
                 <RotateCcw size={16} />
-              </animated.span>
-              <animated.span
-                className={styles.resetIcon}
-                aria-hidden="true"
-                style={{ opacity: loadProgress, scale: loadProgress.to([0, 1], [0.5, 1]) }}
-              >
+              </span>
+              <span class={[styles.resetIcon, styles.resetSuccess]} aria-hidden="true">
                 <Check size={16} />
-              </animated.span>
-            </Button>
-            <output className={styles.status}>{loaded ? "Example loaded" : ""}</output>
-            <Editor
-              key={language}
-              value={source}
-              onChange={updateSource}
-              onToggleLine={toggleLine}
-              highlighting={!error && highlighting?.language === language ? highlighting : null}
-            />
+              </span>
+            </button>
+            <output class={styles.status}>{loaded() ? "Example loaded" : ""}</output>
+            <Show when={language()} keyed>
+              {(id) => (
+                <Editor
+                  value={sources()[id]}
+                  onChange={(value) => updateSource(id, value)}
+                  onToggleLine={toggleLine}
+                  highlighting={editorHighlighting()}
+                />
+              )}
+            </Show>
           </div>
         </section>
 
-        <Tabs.Root className={styles.pane} value={view} onValueChange={setView}>
-          <div className={styles.outputHeader}>
-            <Tabs.List className={styles.tabs} aria-label="Output format">
+        <Tabs.Root class={styles.pane} value={view()} onChange={setView}>
+          <div class={styles.outputHeader}>
+            <Tabs.List class={styles.tabs} aria-label="Output format">
               {outputFormats.map(({ value, label }) => (
-                <Tabs.Tab key={value} className={styles.tab} value={value}>{label}</Tabs.Tab>
+                <Tabs.Trigger class={styles.tab} value={value}>{label}</Tabs.Trigger>
               ))}
             </Tabs.List>
           </div>
-          <div className={styles.outputBody}>
-            <div className={styles.output} aria-busy={pending !== false}>
-              {error
-                ? (
-                  <div className={styles.message} role="alert">
-                    <p>{error}</p>
-                    <Button type="button" className={styles.action} onClick={retry}>
+          <div class={styles.outputBody}>
+            <div class={styles.output} aria-busy={pending() === false ? "false" : "true"}>
+              <Show
+                when={!error()}
+                fallback={
+                  <div class={styles.message} role="alert">
+                    <p>{error()}</p>
+                    <button type="button" class={styles.action} onClick={retry}>
                       Try again
-                    </Button>
+                    </button>
                   </div>
-                )
-                : output
-                ? (
-                  outputFormats.map(({ value, description }) => (
-                    <Tabs.Panel key={value} value={value} className={styles.raw}>
-                      <CodeBlock
-                        data-code={output[value]}
-                        data-language={value === "tokens" ? "json" : "html"}
-                        className={styles.rawCode}
-                        aria-label={description}
-                      >
-                        <code>{output[value]}</code>
-                      </CodeBlock>
-                    </Tabs.Panel>
-                  ))
-                )
-                : <p className={styles.message}>Loading the highlighting engine…</p>}
+                }
+              >
+                <Show when={output()} fallback={<p class={styles.message}>Loading the highlighting engine…</p>}>
+                  {(result) =>
+                    outputFormats.map(({ value, description }) => (
+                      <Tabs.Content value={value} class={styles.raw}>
+                        <CodeBlock
+                          data-code={result()[value]}
+                          data-language={value === "tokens" ? "json" : "html"}
+                          class={styles.rawCode}
+                          aria-label={description}
+                        >
+                          <code>{result()[value]}</code>
+                        </CodeBlock>
+                      </Tabs.Content>
+                    ))}
+                </Show>
+              </Show>
             </div>
           </div>
         </Tabs.Root>

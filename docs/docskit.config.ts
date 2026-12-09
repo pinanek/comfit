@@ -1,6 +1,6 @@
 import { defineDocs } from "@pinanek/docskit";
-import { apiSections, sections } from "./navigation";
-import { site } from "./src/site";
+import { apiSections, sections } from "./navigation.ts";
+import { site } from "./src/site.ts";
 
 export default defineDocs({
   name: site.name,
@@ -29,6 +29,7 @@ export default defineDocs({
     pattern: "https://github.com/pinanek/comfit/edit/main/docs/content/:path",
   },
   homepage: "./src/features/home/home.tsx",
+  styles: ["./src/styles/code-tabs.css"],
   pages: {
     "/playground/": "./src/components/playground.tsx",
     "/logos/": "./src/components/logos.tsx",

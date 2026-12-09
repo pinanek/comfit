@@ -4,4 +4,4 @@ Adapted from [Neovim (nvim-treesitter)](https://github.com/nvim-treesitter/nvim-
 
 ## Rainbow brackets
 
-`rainbows.scm` follows [Helix's rainbow query model](https://github.com/helix-editor/helix/blob/ba40e547426b0f9896c8bdc699a4ab11f2b37dbc/book/src/guides/rainbow_bracket_queries.md), using the [pinned grammar](https://github.com/alex-pinkus/tree-sitter-swift/tree/a8bf5cf40bf3ff4588ebbfe40b71c7df5754681f/.).
+`rainbows.scm` follows [Helix's rainbow query model](https://github.com/helix-editor/helix/blob/ba40e547426b0f9896c8bdc699a4ab11f2b37dbc/book/src/guides/rainbow_bracket_queries.md), using the [pinned grammar](https://github.com/alex-pinkus/tree-sitter-swift/tree/1522fed823178386830423694566de6ec27afe22/.).

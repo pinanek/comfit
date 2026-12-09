@@ -55,6 +55,15 @@
 (parameter
   name: (simple_identifier) @variable.parameter)
 
+(lambda_parameter
+  external_name: (simple_identifier) @variable.parameter)
+
+(lambda_parameter
+  name: [
+    (simple_identifier)
+    (self_expression)
+  ] @variable.parameter)
+
 (type_parameter
   (type_identifier) @variable.parameter)
 

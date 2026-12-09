@@ -1348,7 +1348,7 @@ limitations under the License.
 
 Component: tree-sitter-erlang
 Source: https://github.com/WhatsApp/tree-sitter-erlang
-Revision: d40106aa0d6077beea08c5e14b901d98ab79d224
+Revision: 050f27b277519c217b370b25e1977f1fa5da3027
 License: Apache-2.0
 Included material: Tree-sitter parsers for grammars: erlang
 
@@ -1709,7 +1709,7 @@ SOFTWARE.
 
 Component: tree-sitter-gitattributes
 Source: https://github.com/tree-sitter-grammars/tree-sitter-gitattributes
-Revision: 1b7af09d45b579f9f288453b95ad555f1f431645
+Revision: 8aa2846322d8d4f0711156418a51edcb149ff66a
 License: MIT
 Included material: Tree-sitter parsers for grammars: gitattributes
 
@@ -3278,7 +3278,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Component: tree-sitter-latex
 Source: https://github.com/latex-lsp/tree-sitter-latex
-Revision: fa8df448fc2c0192a8c2f8cfc97de53cb2b4ecb9
+Revision: 1d8222213289185a99ca1098c4cd67742e4d71e6
 License: MIT
 Included material: Tree-sitter parsers for grammars: latex
 
@@ -3488,7 +3488,7 @@ SOFTWARE.
 
 Component: tree-sitter-nix
 Source: https://github.com/nix-community/tree-sitter-nix
-Revision: 1633dacf24b23a966b5d136120360cf0c74bf895
+Revision: 5c5a01a977ff641f8a239fa543a0e1ef2b0c5511
 License: MIT
 Included material: Tree-sitter parsers for grammars: nix
 
@@ -4870,7 +4870,7 @@ SOFTWARE.
 
 Component: tree-sitter-swift
 Source: https://github.com/alex-pinkus/tree-sitter-swift
-Revision: a8bf5cf40bf3ff4588ebbfe40b71c7df5754681f
+Revision: 1522fed823178386830423694566de6ec27afe22
 License: MIT
 Included material: Tree-sitter parsers for grammars: swift
 
@@ -5617,7 +5617,7 @@ Adapted from [Neovim (nvim-treesitter)](https://github.com/nvim-treesitter/nvim-
 
 ## Rainbow brackets
 
-`rainbows.scm` follows [Helix's rainbow query model](https://github.com/helix-editor/helix/blob/ba40e547426b0f9896c8bdc699a4ab11f2b37dbc/book/src/guides/rainbow_bracket_queries.md), using the [pinned grammar](https://github.com/WhatsApp/tree-sitter-erlang/tree/d40106aa0d6077beea08c5e14b901d98ab79d224/.).
+`rainbows.scm` follows [Helix's rainbow query model](https://github.com/helix-editor/helix/blob/ba40e547426b0f9896c8bdc699a4ab11f2b37dbc/book/src/guides/rainbow_bracket_queries.md), using the [pinned grammar](https://github.com/WhatsApp/tree-sitter-erlang/tree/050f27b277519c217b370b25e1977f1fa5da3027/.).
 
 --- queries/fish/README.md ---
 
@@ -5677,7 +5677,7 @@ Adapted from [Neovim (nvim-treesitter)](https://github.com/nvim-treesitter/nvim-
 
 ## Rainbow brackets
 
-`rainbows.scm` follows [Helix's rainbow query model](https://github.com/helix-editor/helix/blob/ba40e547426b0f9896c8bdc699a4ab11f2b37dbc/book/src/guides/rainbow_bracket_queries.md), using the [pinned grammar](https://github.com/tree-sitter-grammars/tree-sitter-gitattributes/tree/1b7af09d45b579f9f288453b95ad555f1f431645/.).
+`rainbows.scm` follows [Helix's rainbow query model](https://github.com/helix-editor/helix/blob/ba40e547426b0f9896c8bdc699a4ab11f2b37dbc/book/src/guides/rainbow_bracket_queries.md), using the [pinned grammar](https://github.com/tree-sitter-grammars/tree-sitter-gitattributes/tree/8aa2846322d8d4f0711156418a51edcb149ff66a/.).
 
 --- queries/gleam/README.md ---
 
@@ -5954,7 +5954,7 @@ Adapted from [Neovim (nvim-treesitter)](https://github.com/nvim-treesitter/nvim-
 
 ## Rainbow brackets
 
-`rainbows.scm` follows [Helix's rainbow query model](https://github.com/helix-editor/helix/blob/ba40e547426b0f9896c8bdc699a4ab11f2b37dbc/book/src/guides/rainbow_bracket_queries.md), using the [pinned grammar](https://github.com/latex-lsp/tree-sitter-latex/tree/fa8df448fc2c0192a8c2f8cfc97de53cb2b4ecb9/.).
+`rainbows.scm` follows [Helix's rainbow query model](https://github.com/helix-editor/helix/blob/ba40e547426b0f9896c8bdc699a4ab11f2b37dbc/book/src/guides/rainbow_bracket_queries.md), using the [pinned grammar](https://github.com/latex-lsp/tree-sitter-latex/tree/1d8222213289185a99ca1098c4cd67742e4d71e6/.).
 
 --- queries/lua/README.md ---
 
@@ -6038,7 +6038,7 @@ Adapted from [Neovim (nvim-treesitter)](https://github.com/nvim-treesitter/nvim-
 
 ## Rainbow brackets
 
-`rainbows.scm` follows [Helix's rainbow query model](https://github.com/helix-editor/helix/blob/ba40e547426b0f9896c8bdc699a4ab11f2b37dbc/book/src/guides/rainbow_bracket_queries.md), using the [pinned grammar](https://github.com/nix-community/tree-sitter-nix/tree/e9f150648a7e0015b77f4c9b315648b389d6364e/.).
+`rainbows.scm` follows [Helix's rainbow query model](https://github.com/helix-editor/helix/blob/ba40e547426b0f9896c8bdc699a4ab11f2b37dbc/book/src/guides/rainbow_bracket_queries.md), using the [pinned grammar](https://github.com/nix-community/tree-sitter-nix/tree/5c5a01a977ff641f8a239fa543a0e1ef2b0c5511/.).
 
 --- queries/nu/README.md ---
 
@@ -6367,7 +6367,7 @@ Adapted from [Neovim (nvim-treesitter)](https://github.com/nvim-treesitter/nvim-
 
 ## Rainbow brackets
 
-`rainbows.scm` follows [Helix's rainbow query model](https://github.com/helix-editor/helix/blob/ba40e547426b0f9896c8bdc699a4ab11f2b37dbc/book/src/guides/rainbow_bracket_queries.md), using the [pinned grammar](https://github.com/alex-pinkus/tree-sitter-swift/tree/a8bf5cf40bf3ff4588ebbfe40b71c7df5754681f/.).
+`rainbows.scm` follows [Helix's rainbow query model](https://github.com/helix-editor/helix/blob/ba40e547426b0f9896c8bdc699a4ab11f2b37dbc/book/src/guides/rainbow_bracket_queries.md), using the [pinned grammar](https://github.com/alex-pinkus/tree-sitter-swift/tree/1522fed823178386830423694566de6ec27afe22/.).
 
 --- queries/terraform/README.md ---
 

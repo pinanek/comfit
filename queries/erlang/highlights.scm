@@ -166,6 +166,25 @@
   (atom) @keyword.exception
   (#any-of? @keyword.exception "error" "throw" "exit"))
 
+(cast_type
+  [
+    "::"
+    ":>"
+  ] @operator)
+
+(cast_type
+  ty: [
+    (atom) @type
+    (var) @type
+    (call
+      expr: (atom) @type)
+    (remote
+      module: (remote_module
+        module: (atom) @module)
+      fun: (call
+        expr: (atom) @type))
+  ])
+
 ; Parenthesized expression: (SomeFunc)(), only highlight the parens
 (call
   expr: (paren_expr

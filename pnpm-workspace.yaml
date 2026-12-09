@@ -75,8 +75,8 @@ minimumReleaseAgeExclude:
   - "@pinanek/docskit@0.3.0"
 
 overrides:
-  "@google-automations/git-file-utils>minimatch": ^11.0.1
-  typedoc>minimatch: ^11.0.1
+  "@google-automations/git-file-utils>minimatch": ^11.0.10
+  typedoc>minimatch: ^11.0.10
   katex: "catalog:"
 
 # TypeDoc still calls matchOne, which minimatch 11 removed.

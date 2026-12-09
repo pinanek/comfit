@@ -55,7 +55,7 @@ jobs:
         id: commit
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-      - uses: taiki-e/install-action@v2.90.3
+      - uses: taiki-e/install-action@v2.90.11
         with:
           tool: tree-sitter-cli@0.27.2
 
@@ -118,14 +118,14 @@ jobs:
           target: ${{ matrix.target }}
           cache-key: cli-release-${{ matrix.target }}
 
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.0
         with:
           python-version: "3.15"
 
       - uses: mlugg/setup-zig@v2
         if: runner.os == 'Linux'
 
-      - uses: taiki-e/install-action@v2.90.3
+      - uses: taiki-e/install-action@v2.90.11
         if: runner.os == 'Linux'
         with:
           tool: cargo-zigbuild@0.24.1

@@ -39,13 +39,13 @@ jobs:
           components: clippy, rustfmt
           cache-directories: .grammars/repositories
 
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.0
         with:
           python-version: "3.15"
           enable-cache: true
           cache-dependency-glob: "**/uv.lock"
 
-      - uses: taiki-e/install-action@v2.90.3
+      - uses: taiki-e/install-action@v2.90.11
         with:
           tool: |
             just@1.59.0

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/pinanek/comfit/compare/comfit-grammars-v0.1.1...comfit-grammars-v0.1.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** resolve npm and Rust audit findings ([9ff09b5](https://github.com/pinanek/comfit/commit/9ff09b5f7f14126676d55dfcea786f55c55b4a46))
+
 ## [0.1.1](https://github.com/pinanek/comfit/compare/comfit-grammars-v0.1.0...comfit-grammars-v0.1.1) (2026-11-12)
 
 

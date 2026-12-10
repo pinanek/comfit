@@ -4,7 +4,7 @@ packages:
 
 catalog:
   "@pinanek/docskit": 0.4.1
-  "@kobalte/core": 2.0.0
+  "@kobalte/core": 2.1.0
   "@lucide/solid": ^1.87.0
   "@solidjs/web": 2.0.4
   animejs: ^5.0.0

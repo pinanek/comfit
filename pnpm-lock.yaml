@@ -216,8 +216,8 @@ catalogs:
       specifier: ^1.96.0
       version: 1.96.0
     release-please:
-      specifier: 17.11.2
-      version: 17.11.2
+      specifier: 17.12.0
+      version: 17.12.0
     smol-toml:
       specifier: ^1.9.1
       version: 1.9.1
@@ -269,7 +269,7 @@ importers:
         version: 1.96.0
       release-please:
         specifier: 'catalog:'
-        version: 17.11.2(supports-color@7.2.0)
+        version: 17.12.0(supports-color@7.2.0)
       typedoc:
         specifier: 'catalog:'
         version: 0.28.20(patch_hash=723021e6bc849f44eb0c6da42ac6c88e120c54ba9bd594b2029832b68e14865e)(typescript@6.0.3)
@@ -2677,6 +2677,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -3561,8 +3562,8 @@ packages:
   rehype-slug@6.0.0:
     resolution: {integrity: sha512-lWyvf/jwu+oS5+hL5eClVd3hNdmwM1kAC0BUvEGD19pajQMIzcNUd/k9GsfQ+FfECvX+JE+e9/btsKH0EjJT6A==}
 
-  release-please@17.11.2:
-    resolution: {integrity: sha512-we0+NgyHjvczxrilD6aujnRNuASd65Jem0dY5evevxSZvz8BnKnB/QRN3UzGA229fcV09lKCYbqeE9HgkXzGmA==}
+  release-please@17.12.0:
+    resolution: {integrity: sha512-bvBgcueTiWuReTp/NInVJtL+g0Yi89Mwfm9rZFBjJp1ZcDbS7EFt8fY2NEViVKFhNxEEtMs+fuVY96dEnKrumw==}
     engines: {node: '>=22.0.0'}
     hasBin: true
 
@@ -7395,7 +7396,7 @@ snapshots:
       hast-util-to-string: 3.0.1
       unist-util-visit: 5.2.0
 
-  release-please@17.11.2(supports-color@7.2.0):
+  release-please@17.12.0(supports-color@7.2.0):
     dependencies:
       '@conventional-commits/parser': 0.4.1
       '@google-automations/git-file-utils': 3.2.1

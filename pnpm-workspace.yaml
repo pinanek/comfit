@@ -34,7 +34,7 @@ catalog:
   pagefind: ^1.6.0
   rehype-katex: ^7.0.1
   rehype-slug: ^6.0.0
-  release-please: 17.11.2
+  release-please: 17.12.0
   remark-definition-list: ^2.0.1
   remark-frontmatter: ^5.0.0
   remark-gfm: ^4.0.1

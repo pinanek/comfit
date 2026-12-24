@@ -4,5 +4,5 @@ members = ["python/comfit"]
 [dependency-groups]
 dev = ["maturin>=1.16,<2"]
 docs = [
-    "griffe2md>=1.5.1",
+    "griffe2md>=1.5.2",
 ]

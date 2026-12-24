@@ -59,7 +59,7 @@ jobs:
         id: status
         run: node .github/scripts/publish.mjs status node
 
-      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         if: steps.release.outputs.component == 'node' && steps.status.outputs.published != 'true'
         with:
           toolchain: stable
@@ -130,7 +130,7 @@ jobs:
           node-version: "26"
           cache: pnpm
 
-      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           toolchain: stable
           target: ${{ matrix.target }}
@@ -208,7 +208,7 @@ jobs:
           node-version: "26"
           cache: pnpm
 
-      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           toolchain: stable
           target: ${{ startsWith(needs.prepare.outputs.component, 'wasm') && 'wasm32-unknown-unknown' || '' }}

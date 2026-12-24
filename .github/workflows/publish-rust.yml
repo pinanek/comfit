@@ -43,7 +43,7 @@ jobs:
         with:
           node-version: "26"
 
-      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           toolchain: stable
           cache-key: rust-publish
